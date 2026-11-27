@@ -10,3 +10,6 @@ I couldn't figure out why adding to the table didn't show it in the JTable so I 
 
 I got help from ChatGPT to get the JTable row selection listener to work:
 <https://chatgpt.com/share/6b09d3e1-f400-83ea-bf5e-dec390ab691a>
+
+I got help from ChatGPT for removing a row from the JTable:
+<https://chatgpt.com/share/6b09d729-5290-83ea-8df1-47d717022b63>

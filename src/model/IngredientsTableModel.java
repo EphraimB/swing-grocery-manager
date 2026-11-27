@@ -130,4 +130,14 @@ public class IngredientsTableModel extends AbstractTableModel {
                 ingredients.size() - 1
         );
     }
+
+    public void removeIngredient(int id) {
+        ingredients.remove(id);
+
+        for (int i = 0; i < ingredients.size(); i++) {
+            if (i == id) {
+                ingredients.remove(ingredients.get(i));
+            }
+        }
+    }
 }
