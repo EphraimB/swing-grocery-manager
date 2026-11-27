@@ -14,6 +14,18 @@ public class IngredientsController {
         ingredientsManagement.getAddIngredientsButton().addActionListener(e -> {
             addIngredient(ingredientsTableModel);
         });
+
+        ingredientsPanel.getIngredientsTable().getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int selectedRow = ingredientsPanel.getIngredientsTable().getSelectedRow();
+
+                if (selectedRow != -1) {
+                    ingredientsManagement.getRemoveIngredientsButton().setEnabled(true);
+                } else {
+                    ingredientsManagement.getRemoveIngredientsButton().setEnabled(false);
+                }
+            }
+        });
     }
 
     public void addIngredient(IngredientsTableModel ingredientsTableModel) {

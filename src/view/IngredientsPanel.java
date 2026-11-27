@@ -11,6 +11,7 @@ import javax.swing.JTable;
 
 import controller.IngredientsController;
 import controller.RecipeController;
+import javax.swing.JList;
 import model.Ingredients;
 import model.IngredientsTableModel;
 
@@ -36,10 +37,14 @@ public class IngredientsPanel extends JPanel {
         List<Ingredients> ingredients = new ArrayList<>();
 
         IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(ingredients);
-        IngredientsController ingredientsController = new IngredientsController(ingredientsManagement, ingredientsTableModel, this);
-
         ingredientsTable = new JTable(ingredientsTableModel);
 
+        IngredientsController ingredientsController = new IngredientsController(ingredientsManagement, ingredientsTableModel, this);
+
         add(new JScrollPane(ingredientsTable), BorderLayout.CENTER);
+    }
+
+    public JTable getIngredientsTable() {
+        return ingredientsTable;
     }
 }
