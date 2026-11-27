@@ -84,15 +84,7 @@ These methods will control how grocery information appears in the JTable, includ
 
 ### Look and Feel (View)
 
-The application will use a simple, modern, one-page dashboard with a card-based layout. Each day of the recurring Sunday–Saturday week will be displayed as an individual card. Within each day card, users can add an unlimited number of food or meal cards.
-
-Each food card will display its recipe ingredients as removable chips. Each chip will consist of a styled `JLabel` displaying the ingredient name and a small `JButton` displaying an X, visually integrated into the same chip. Clicking the X will remove the ingredient from that recipe.
-
-An **Add Ingredient** button will open a small `JDialog` popup containing a `JTextField` for searching the grocery database and a `JList` displaying matching grocery items. Users can select an existing grocery, specify its quantity, and add it to the recipe. If an ingredient does not already exist, users will be able to create a new grocery item and save it to the reusable grocery database.
-
-Each food card will display its grocery quantities, calories, protein, and prices, along with combined nutritional and cost totals. Daily and weekly summaries will calculate overall calories, protein, and projected grocery expenses.
-
-The interface will use a clean, minimal design with light backgrounds, subtle colors, and clearly labeled controls for adding, editing, and removing foods and groceries. A `JTable` will be used where appropriate for managing structured grocery information. A clearly visible Excel export button will generate a consolidated shopping list.
+The application will use a JTabbedPane with tabs for recipes, meals, meal plan, and shopping list. The recipes tab will have a master-detail split view of a recipes JList on the left side and a ingredients JTable on the right side showing the ingredient, quantity, and unit. The meals tab will have a JList to add how ever many meals the user has (ex: Breakfast, morning snack, lunch, afternoon snack, supper). The meal plan tab will be 7 JLists for each day of the week with a JLabel displaying the day of the week above each JList. Each JList will have the foods for each day. The shopping list will have all the combined groceries shown by category with a JButton for exporting to a text file.
 
 ## Usage
 
