@@ -7,6 +7,9 @@ public class Frame extends JFrame {
     public Frame() {
         super("Grocery manager");
 
+        Header header = new Header();
+        add(header);
+
         // Program exits on close
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
