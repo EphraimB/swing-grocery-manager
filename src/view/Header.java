@@ -45,6 +45,11 @@ public class Header extends JPanel {
         // Horizontally centers the font
         subtitle.setHorizontalAlignment(SwingConstants.CENTER);
 
+        // Sets the maximum size of the font so the horizontal align can work
+        subtitle.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, subtitle.getPreferredSize().height)
+        );
+
         // Adds the subtitle
         add(subtitle);
     }

@@ -1,0 +1,112 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.table.AbstractTableModel;
+
+public class IngredientsTableModel extends AbstractTableModel {
+
+    private int id = 1;
+
+    // Class fields
+    private final String[] columnNames = {
+        "id", "Recipe id", "Ingredients", "Quantity", "Units"
+    };
+
+    private List<Ingredients> ingredients = new ArrayList<>();
+
+    public IngredientsTableModel(List<Ingredients> ingredients) {
+        this.ingredients = ingredients;
+    }
+
+    @Override
+    public int getRowCount() {
+        return ingredients.size();
+    }
+
+    @Override
+    public int getColumnCount() {
+        return columnNames.length;
+    }
+
+    @Override
+    public Object getValueAt(int row, int col) {
+        Ingredients ingredientsModel = ingredients.get(row);
+
+        // Returns the correct column accordingly
+        return switch (col) {
+            case 0 ->
+                ingredientsModel.getId();
+            case 1 ->
+                ingredientsModel.getRecipeId();
+            case 2 ->
+                ingredientsModel.getIngredient();
+            case 3 ->
+                ingredientsModel.getQuantity();
+            case 4 ->
+                ingredientsModel.getUnit();
+            default ->
+                null;
+        };
+    }
+
+    @Override
+    public void setValueAt(Object value, int row, int col) {
+        Ingredients ingredientsModel = ingredients.get(row);
+
+        // Sets the values of the columns accordingly to the column value
+        switch (col) {
+            case 1 ->
+                ingredientsModel.setRecipeId((int) value);
+            case 2 ->
+                ingredientsModel.setIngredient(value.toString());
+            case 3 ->
+                ingredientsModel.setQuantity(Double.parseDouble(value.toString()));
+            case 4 ->
+                ingredientsModel.setUnit((Unit) value);
+        }
+
+        // Updates the table cells
+        fireTableCellUpdated(row, col);
+    }
+
+    @Override
+    public String getColumnName(int column) {
+        // Returns the column names
+        return columnNames[column];
+    }
+
+    @Override
+    public Class<?> getColumnClass(int column) {
+        return switch (column) {
+            case 0 ->
+                Integer.class;
+            case 1 ->
+                Integer.class;
+            case 2 ->
+                String.class;
+            case 3 ->
+                Double.class;
+            case 4 ->
+                Unit.class;
+            default ->
+                Object.class;
+        };
+    }
+
+    @Override
+    public boolean isCellEditable(int row, int col) {
+        // Makes every column except the first one editable
+        return col > 1;
+    }
+
+    /**
+     * Adds an ingredient to the model
+     *
+     * @param ingredient The ingredient model
+     */
+    public void addIngredient(Ingredients ingredient) {
+        ingredient.setId(id++);
+        ingredients.add(ingredient);
+    }
+}
