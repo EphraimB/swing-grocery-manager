@@ -4,3 +4,6 @@
 
 I wanted to have a little fun with adding my own handwriting so I used ChatGPT for it:
 <https://chatgpt.com/share/6b096dda-ed8c-83e9-a03e-3a419b0908ab>
+
+I couldn't figure out why adding to the table didn't show it in the JTable so I got help from ChatGPT:
+<https://chatgpt.com/share/6b09cfff-1ae0-83e9-9dfd-7f17ea8ca2bb>

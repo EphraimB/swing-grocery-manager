@@ -16,7 +16,23 @@ public class IngredientsTableModel extends AbstractTableModel {
     private List<Ingredients> ingredients = new ArrayList<>();
 
     public IngredientsTableModel(List<Ingredients> ingredients) {
-        this.ingredients = ingredients;
+        // Sets the ingredients to a copy of the ingredients
+        this.ingredients = copyIngredients(ingredients);
+    }
+
+    private static List<Ingredients> copyIngredients(List<Ingredients> ingredients) {
+        // Initializes an ArrayList with a size of the capacity of the ingredients
+        List<Ingredients> copy = new ArrayList<>(ingredients.size());
+
+        // Loops through the ingredients
+        for (Ingredients ingredient : ingredients) {
+            // Adds the initialized ingredients model to the list of ingredients
+            copy.add(new Ingredients(ingredient.getId(), ingredient.getRecipeId(), ingredient.getIngredient(), ingredient.getQuantity(), ingredient.getUnit()
+            ));
+        }
+
+        // Returns the copied list of ingredients
+        return copy;
     }
 
     @Override
@@ -108,5 +124,10 @@ public class IngredientsTableModel extends AbstractTableModel {
     public void addIngredient(Ingredients ingredient) {
         ingredient.setId(id++);
         ingredients.add(ingredient);
+
+        fireTableRowsInserted(
+                ingredients.size() - 1,
+                ingredients.size() - 1
+        );
     }
 }

@@ -2,12 +2,16 @@ package view;
 
 import java.awt.BorderLayout;
 import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
+import controller.IngredientsController;
+import controller.RecipeController;
+import model.Ingredients;
 import model.IngredientsTableModel;
 
 /**
@@ -29,9 +33,13 @@ public class IngredientsPanel extends JPanel {
         IngredientsManagement ingredientsManagement = new IngredientsManagement();
         add(ingredientsManagement, BorderLayout.NORTH);
 
-        IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(new ArrayList<>());
+        List<Ingredients> ingredients = new ArrayList<>();
+
+        IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(ingredients);
+        IngredientsController ingredientsController = new IngredientsController(ingredientsManagement, ingredientsTableModel, this);
+
         ingredientsTable = new JTable(ingredientsTableModel);
 
-        add(new JScrollPane(ingredientsTable));
+        add(new JScrollPane(ingredientsTable), BorderLayout.CENTER);
     }
 }
