@@ -3,6 +3,14 @@ package utils;
 import java.awt.Font;
 import java.io.File;
 
+/**
+ *
+ * AppFonts.java
+ *
+ * Author: Ephraim Becker (AI Generated)
+ *
+ * AI generated class to load my custom handwriting font
+ */
 public class AppFonts {
 
     private static final Font BASE_FONT;
