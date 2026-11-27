@@ -5,12 +5,17 @@ import javax.swing.JPanel;
 
 public class RecipeManagement extends JPanel {
 
-    JButton addRecipeButton, removeRecipeButton;
+    JButton addRecipeButton, removeRecipeButton, editRecipeButton;
 
     public RecipeManagement() {
         // Add a button for adding a recipe
         addRecipeButton = new JButton("+");
         add(addRecipeButton);
+
+        // Add a button for updating a recipe
+        editRecipeButton = new JButton("|");
+        editRecipeButton.setEnabled(false);
+        add(editRecipeButton);
 
         // Add a button for removing a recipe
         removeRecipeButton = new JButton("-");
@@ -24,5 +29,9 @@ public class RecipeManagement extends JPanel {
 
     public JButton getRemoveRecipeButton() {
         return removeRecipeButton;
+    }
+
+    public JButton getEditRecipeButton() {
+        return editRecipeButton;
     }
 }

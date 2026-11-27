@@ -40,6 +40,10 @@ public class RecipeListModel extends DefaultListModel<Recipe> {
         this.recipes.add(recipe);
     }
 
+    public void updateRecipe(Recipe recipe, String name) {
+        recipe.setName(name);
+    }
+
     /**
      * Removes the recipe from the list of recipes
      *

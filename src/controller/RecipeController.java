@@ -19,11 +19,17 @@ public class RecipeController {
             removeRecipe(recipeListModel, recipePanel);
         });
 
+        recipeManagement.getEditRecipeButton().addActionListener(e -> {
+            editRecipeName(recipeListModel, recipePanel);
+        });
+
         recipePanel.getRecipeList().addListSelectionListener(e -> {
             if (recipePanel.getRecipeList().getSelectedIndex() >= 0) {
                 recipeManagement.getRemoveRecipeButton().setEnabled(true);
+                recipeManagement.getEditRecipeButton().setEnabled(true);
             } else {
                 recipeManagement.getRemoveRecipeButton().setEnabled(false);
+                recipeManagement.getEditRecipeButton().setEnabled(false);
             }
         });
     }
@@ -31,6 +37,12 @@ public class RecipeController {
     public void addRecipe(RecipeListModel recipeListModel) {
         String recipe = JOptionPane.showInputDialog("Enter a new recipe");
         recipeListModel.addRecipe(new Recipe(recipeListModel.getSize(), recipe));
+    }
+
+    public void editRecipeName(RecipeListModel recipeListModel, RecipePanel recipePanel) {
+        String recipe = JOptionPane.showInputDialog("Enter the name the recipe should be renamed to");
+
+        recipeListModel.updateRecipe(recipeListModel.getElementAt(recipePanel.getRecipeList().getSelectedIndex()), recipe);
     }
 
     public void removeRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel) {
