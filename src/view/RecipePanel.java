@@ -30,9 +30,8 @@ public class RecipePanel extends JPanel {
     public RecipePanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        // Add a panel for the +/- buttons
+        // Add a panel for the +/|/- buttons
         RecipeManagement recipeManagement = new RecipeManagement();
-
         add(recipeManagement, BorderLayout.NORTH);
 
         // Initialize the recipe list model

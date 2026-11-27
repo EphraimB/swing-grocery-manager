@@ -3,6 +3,14 @@ package view;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+/**
+ *
+ * RecipeManagement.java
+ *
+ * Author: Ephraim Becker
+ *
+ * Buttons to manage the recipes
+ */
 public class RecipeManagement extends JPanel {
 
     JButton addRecipeButton, removeRecipeButton, editRecipeButton;
@@ -23,6 +31,7 @@ public class RecipeManagement extends JPanel {
         add(removeRecipeButton);
     }
 
+    // Expose the buttons
     public JButton getAddRecipeButton() {
         return addRecipeButton;
     }
