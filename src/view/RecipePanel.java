@@ -8,7 +8,7 @@ import javax.swing.JPanel;
  *
  * Author: Ephraim Becker
  *
- * The recipe tab content
+ * The recipe list
  */
 public class RecipePanel extends JPanel {
 

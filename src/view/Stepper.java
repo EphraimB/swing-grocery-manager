@@ -13,7 +13,9 @@ import javax.swing.JTabbedPane;
 public class Stepper extends JTabbedPane {
 
     public Stepper() {
-        // Adds a recipes tab with the recipes panel
-        addTab("Recipes", new RecipePanel());
+        SplitPane splitPane = new SplitPane();
+
+        // Adds a recipes tab with the master-detail split view displaying the recipes and its ingredients
+        addTab("Recipes", splitPane);
     }
 }
