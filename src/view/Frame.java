@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import javax.swing.JFrame;
 
 public class Frame extends JFrame {
@@ -8,7 +9,7 @@ public class Frame extends JFrame {
         super("Grocery manager");
 
         Header header = new Header();
-        add(header);
+        add(header, BorderLayout.NORTH);
 
         // Program exits on close
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
