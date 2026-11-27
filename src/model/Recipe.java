@@ -16,6 +16,12 @@ public class Recipe {
         this.name = name;
     }
 
+    // Makes it return the name
+    @Override
+    public String toString() {
+        return name;
+    }
+
     // Getters
     public int getId() {
         return this.id;

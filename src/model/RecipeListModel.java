@@ -26,4 +26,21 @@ public class RecipeListModel extends DefaultListModel<Recipe> {
             this.recipes.add(recipe);
         }
     }
+
+    /**
+     * Adds a recipe to the list of recipes
+     *
+     * @param recipe The recipe to add
+     */
+    public void addRecipe(Recipe recipe) {
+        // Adds the item to the model
+        addElement(recipe);
+
+        // Add the item to the ArrayList
+        this.recipes.add(recipe);
+    }
+
+    // @Override
+    // public Recipe remove(int id) {
+    // }
 }
