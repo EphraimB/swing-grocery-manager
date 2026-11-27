@@ -40,7 +40,18 @@ public class RecipeListModel extends DefaultListModel<Recipe> {
         this.recipes.add(recipe);
     }
 
-    // @Override
-    // public Recipe remove(int id) {
-    // }
+    /**
+     * Removes the recipe from the list of recipes
+     *
+     * @param id
+     */
+    public void removeRecipe(int id) {
+        remove(id);
+
+        for (int i = 0; i < recipes.size(); i++) {
+            if (i == id) {
+                recipes.remove(recipes.get(i));
+            }
+        }
+    }
 }

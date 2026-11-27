@@ -25,35 +25,32 @@ import model.RecipeListModel;
  */
 public class RecipePanel extends JPanel {
 
+    JList<Recipe> recipeList;
+
     public RecipePanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        
+
         // Add a panel for the +/- buttons
-        JPanel recipeManagementPanel = new JPanel();
+        RecipeManagement recipeManagement = new RecipeManagement();
 
-        // Add a button for adding a recipe
-        JButton addRecipeButton = new JButton("+");
-        recipeManagementPanel.add(addRecipeButton);
-
-        // Add a button for removing a recipe
-        JButton removeRecipeButton = new JButton("-");
-        recipeManagementPanel.add(removeRecipeButton);
-
-        add(recipeManagementPanel, BorderLayout.NORTH);
+        add(recipeManagement, BorderLayout.NORTH);
 
         // Initialize the recipe list model
         RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
 
-        RecipeController recipeController = new RecipeController(addRecipeButton, recipeListModel);
-
         // Create a new JList with the recipe list model
-        JList<Recipe> recipeList = new JList<>(recipeListModel);
+        recipeList = new JList<>(recipeListModel);
+
+        RecipeController recipeController = new RecipeController(recipeManagement, recipeListModel, this);
 
         // Only allow one selection at a time
         recipeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         // Adds the list to the JPanel
         add(new JScrollPane(recipeList), BorderLayout.CENTER);
+    }
 
+    public JList<Recipe> getRecipeList() {
+        return recipeList;
     }
 }
