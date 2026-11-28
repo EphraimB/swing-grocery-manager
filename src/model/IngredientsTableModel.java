@@ -149,7 +149,5 @@ public class IngredientsTableModel extends AbstractTableModel {
     public void removeIngredient(int id) {
         allIngredients.removeIf(ingredient -> ingredient.getId() == id);
         ingredients.removeIf(ingredient -> ingredient.getId() == id);
-
-        fireTableDataChanged();
     }
 }
