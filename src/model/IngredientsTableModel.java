@@ -13,11 +13,30 @@ public class IngredientsTableModel extends AbstractTableModel {
         "id", "Recipe id", "Ingredients", "Quantity", "Units"
     };
 
-    private List<Ingredients> ingredients = new ArrayList<>();
+    private List<Ingredients> allIngredients = new ArrayList<>();
+    private final List<Ingredients> ingredients = new ArrayList<>();
 
     public IngredientsTableModel(List<Ingredients> ingredients) {
         // Sets the ingredients to a copy of the ingredients
-        this.ingredients = copyIngredients(ingredients);
+        this.allIngredients = copyIngredients(ingredients);
+    }
+
+    public void filterByRecipe(int recipeId) {
+        // Clears currently displayed ingredients
+        ingredients.clear();
+
+        // Loops through all ingredients
+        for (Ingredients ingredient : allIngredients) {
+            // Checks whether the ingredient belongs to the selected recipe
+            if (ingredient.getRecipeId() == recipeId) {
+
+                // Adds matching ingredient to the displayed list
+                ingredients.add(ingredient);
+            }
+        }
+
+        // Updates the JTable
+        fireTableDataChanged();
     }
 
     private static List<Ingredients> copyIngredients(List<Ingredients> ingredients) {
@@ -123,20 +142,20 @@ public class IngredientsTableModel extends AbstractTableModel {
      */
     public void addIngredient(Ingredients ingredient) {
         ingredient.setId(id++);
-        ingredients.add(ingredient);
+        allIngredients.add(ingredient);
 
-        fireTableRowsInserted(
-                ingredients.size() - 1,
-                ingredients.size() - 1
-        );
+        // fireTableRowsInserted(
+        //         allIngredients.size() - 1,
+        //         allIngredients.size() - 1
+        // );
     }
 
     public void removeIngredient(int id) {
-        ingredients.remove(id);
+        allIngredients.remove(id);
 
         for (int i = 0; i < ingredients.size(); i++) {
             if (i == id) {
-                ingredients.remove(ingredients.get(i));
+                allIngredients.remove(allIngredients.get(i));
             }
         }
     }

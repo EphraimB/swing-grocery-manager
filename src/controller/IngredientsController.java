@@ -22,6 +22,7 @@ public class IngredientsController {
     ) {
         recipeList.addListSelectionListener(e -> {
             if (recipeList.getSelectedIndex() >= 0) {
+                ingredientsTableModel.filterByRecipe(recipeList.getSelectedIndex());
                 ingredientsPanel.showIngredients();
             } else {
                 ingredientsPanel.showPlaceholder();
@@ -64,6 +65,7 @@ public class IngredientsController {
                             newIngredientDialog.getUnit()
                     )
             );
+            ingredientsTableModel.filterByRecipe(selectedRecipe);
         }
     }
 
