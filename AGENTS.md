@@ -25,3 +25,6 @@ I got help from ChatGPT hiding table columns for show:
 
 I used ChatGPT to style the Meals JList in a grid format:
 <https://chatgpt.com/share/6b0b4d9d-9728-83ea-b411-7b173b577abe>
+
+I got help with using an EnumMap through ChatGPT:
+<https://chatgpt.com/share/6b0b5d31-c134-83ea-904b-be2a3b409218>
