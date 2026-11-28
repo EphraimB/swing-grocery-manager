@@ -40,7 +40,15 @@ public class IngredientsPanel extends JPanel {
         List<Ingredients> ingredients = new ArrayList<>();
 
         IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(ingredients);
+
         ingredientsTable = new JTable(ingredientsTableModel);
+
+        // Hide the ID and Recipe ID column (model column 0 and 1)
+        for (int i = 1; i >= 0; i--) {
+            ingredientsTable.removeColumn(
+                    ingredientsTable.getColumnModel().getColumn(i)
+            );
+        }
 
         ingredientsContent.add(
                 new JScrollPane(ingredientsTable),

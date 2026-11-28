@@ -19,6 +19,7 @@ public class IngredientsTableModel extends AbstractTableModel {
     public IngredientsTableModel(List<Ingredients> ingredients) {
         // Sets the ingredients to a copy of the ingredients
         this.allIngredients = copyIngredients(ingredients);
+
     }
 
     public void filterByRecipe(int recipeId) {
