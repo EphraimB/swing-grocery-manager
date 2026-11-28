@@ -3,16 +3,20 @@ package view;
 import java.awt.BorderLayout;
 import java.util.ArrayList;
 
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
 
 import controller.MealController;
-import controller.RecipeController;
+import java.awt.Color;
+import java.awt.Component;
 import model.Meals;
 import model.MealsListModel;
-import model.Recipe;
 import utils.AppFonts;
 
 public class MealsPanel extends JPanel {
@@ -32,6 +36,31 @@ public class MealsPanel extends JPanel {
         // Create a new JList with the recipe list model
         mealList = new JList<>(mealsListModel);
         mealList.setFont(AppFonts.text(30f));
+
+        mealList.setLayoutOrientation(JList.HORIZONTAL_WRAP);
+        mealList.setVisibleRowCount(0);
+
+        mealList.setFixedCellWidth(150);
+        mealList.setFixedCellHeight(100);
+
+        mealList.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(
+                    JList<?> list,
+                    Object value,
+                    int index,
+                    boolean isSelected,
+                    boolean cellHasFocus) {
+
+                JLabel label = (JLabel) super.getListCellRendererComponent(
+                        list, value, index, isSelected, cellHasFocus);
+
+                label.setHorizontalAlignment(SwingConstants.CENTER);
+                label.setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
+
+                return label;
+            }
+        });
 
         // Initialize the controller
         MealController mealController = new MealController(mealManagement, mealsListModel, this);
