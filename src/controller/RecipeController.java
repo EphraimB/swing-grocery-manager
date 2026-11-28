@@ -48,7 +48,7 @@ public class RecipeController {
 
         JPanel addRecipePanel = new JPanel();
         addRecipePanel.setLayout(new BoxLayout(addRecipePanel, BoxLayout.Y_AXIS));
-        addRecipePanel.add(new JLabel("Enter a recipe to rename it to"));
+        addRecipePanel.add(new JLabel("Enter a new recipe"));
         addRecipePanel.add(addRecipeField);
 
         int result = JOptionPane.showOptionDialog(
@@ -74,7 +74,7 @@ public class RecipeController {
 
         JPanel editRecipePanel = new JPanel();
         editRecipePanel.setLayout(new BoxLayout(editRecipePanel, BoxLayout.Y_AXIS));
-        editRecipePanel.add(new JLabel("Enter a new recipe"));
+        editRecipePanel.add(new JLabel("Enter a recipe to rename it to"));
         editRecipePanel.add(editRecipeField);
 
         int result = JOptionPane.showOptionDialog(
