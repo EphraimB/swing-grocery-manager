@@ -15,4 +15,4 @@ I got help from ChatGPT for removing a row from the JTable:
 <https://chatgpt.com/share/6b09d729-5290-83ea-8df1-47d717022b63>
 
 I used ChatGPT to help me find a cleaner way to make a custom JDialog:
-<https://chatgpt.com/share/6b0ab598-14ac-83e9-98c8-730a3c7755c1>
+<https://chatgpt.com/share/6b0aba58-01d0-83e9-8ba5-dec3b69d20e0>
