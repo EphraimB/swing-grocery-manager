@@ -1,8 +1,6 @@
 package controller;
 
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-
 import model.Recipe;
 import model.RecipeListModel;
 import view.RecipeManagement;

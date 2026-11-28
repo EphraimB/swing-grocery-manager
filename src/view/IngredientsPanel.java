@@ -1,17 +1,13 @@
 package view;
 
+import controller.IngredientsController;
 import java.awt.BorderLayout;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-
-import controller.IngredientsController;
-import controller.RecipeController;
-import javax.swing.JList;
 import model.Ingredients;
 import model.IngredientsTableModel;
 

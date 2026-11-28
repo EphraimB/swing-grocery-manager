@@ -1,12 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
-import java.util.ArrayList;
-
 import javax.swing.JFrame;
-
-import controller.RecipeController;
-import model.RecipeListModel;
 
 /**
  *
