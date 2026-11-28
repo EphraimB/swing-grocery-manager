@@ -19,3 +19,6 @@ I used ChatGPT to help me find a cleaner way to make a custom JDialog:
 
 I used ChatGPT to help me with switching between the ingredients placeholder and the table
 <https://chatgpt.com/share/6b0ae7a5-ab10-83ea-9a95-cda9495655b2>
+
+I got help from ChatGPT hiding table columns for show:
+<https://chatgpt.com/share/6b0af25f-8a98-83ea-8f9c-4b6e4b12fcbc>
