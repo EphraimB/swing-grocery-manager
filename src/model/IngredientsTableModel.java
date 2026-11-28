@@ -144,20 +144,12 @@ public class IngredientsTableModel extends AbstractTableModel {
     public void addIngredient(Ingredients ingredient) {
         ingredient.setId(id++);
         allIngredients.add(ingredient);
-
-        // fireTableRowsInserted(
-        //         allIngredients.size() - 1,
-        //         allIngredients.size() - 1
-        // );
     }
 
     public void removeIngredient(int id) {
-        allIngredients.remove(id);
+        allIngredients.removeIf(ingredient -> ingredient.getId() == id);
+        ingredients.removeIf(ingredient -> ingredient.getId() == id);
 
-        for (int i = 0; i < ingredients.size(); i++) {
-            if (i == id) {
-                allIngredients.remove(allIngredients.get(i));
-            }
-        }
+        fireTableDataChanged();
     }
 }

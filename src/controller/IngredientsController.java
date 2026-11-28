@@ -2,6 +2,7 @@ package controller;
 
 import javax.swing.JList;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import model.Ingredients;
 import model.IngredientsTableModel;
 import model.Recipe;
@@ -84,7 +85,19 @@ public class IngredientsController {
         );
 
         if (confirmOption == JOptionPane.YES_OPTION) {
-            ingredientsTableModel.removeIngredient(ingredientsPanel.getIngredientsTable().getSelectedRow());
+
+            JTable table = ingredientsPanel.getIngredientsTable();
+
+            int selectedRow = table.getSelectedRow();
+
+            if (selectedRow >= 0) {
+
+                int modelRow = table.convertRowIndexToModel(selectedRow);
+
+                int id = (int) ingredientsTableModel.getValueAt(modelRow, 0);
+
+                ingredientsTableModel.removeIngredient(id);
+            }
         }
     }
 }
