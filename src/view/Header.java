@@ -5,7 +5,6 @@ import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-
 import utils.AppFonts;
 
 /**
@@ -41,6 +40,9 @@ public class Header extends JPanel {
 
         // Makes the subtitle
         JLabel subtitle = new JLabel("Helping people with executive functioning challenges create shopping lists");
+
+        // Sets the font to my custom handwriting font
+        subtitle.setFont(AppFonts.text(40f));
 
         // Horizontally centers the font
         subtitle.setHorizontalAlignment(SwingConstants.CENTER);
