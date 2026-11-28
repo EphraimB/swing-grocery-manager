@@ -12,6 +12,7 @@ import javax.swing.JTable;
 import model.Ingredients;
 import model.IngredientsTableModel;
 import model.Recipe;
+import utils.AppFonts;
 
 /**
  *
@@ -42,6 +43,7 @@ public class IngredientsPanel extends JPanel {
         IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(ingredients);
 
         ingredientsTable = new JTable(ingredientsTableModel);
+        ingredientsTable.setFont(AppFonts.text(30f));
 
         // Hide the ID and Recipe ID column (model column 0 and 1)
         for (int i = 1; i >= 0; i--) {

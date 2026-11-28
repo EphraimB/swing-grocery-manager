@@ -9,6 +9,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import model.Recipe;
 import model.RecipeListModel;
+import utils.AppFonts;
 
 /**
  *
@@ -34,6 +35,7 @@ public class RecipePanel extends JPanel {
 
         // Create a new JList with the recipe list model
         recipeList = new JList<>(recipeListModel);
+        recipeList.setFont(AppFonts.text(30f));
 
         // Initialize the controller
         RecipeController recipeController = new RecipeController(recipeManagement, recipeListModel, this);
