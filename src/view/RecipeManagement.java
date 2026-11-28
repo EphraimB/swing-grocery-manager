@@ -17,16 +17,17 @@ public class RecipeManagement extends JPanel {
 
     public RecipeManagement() {
         // Add a button for adding a recipe
-        addRecipeButton = new JButton("+");
+        addRecipeButton = new IconButton("../img/add.png");
+
         add(addRecipeButton);
 
         // Add a button for updating a recipe
-        editRecipeButton = new JButton("|");
+        editRecipeButton = new IconButton("../img/edit.png");
         editRecipeButton.setEnabled(false);
         add(editRecipeButton);
 
         // Add a button for removing a recipe
-        removeRecipeButton = new JButton("-");
+        removeRecipeButton = new IconButton("../img/remove.png");
         removeRecipeButton.setEnabled(false);
         add(removeRecipeButton);
     }

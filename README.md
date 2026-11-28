@@ -11,8 +11,8 @@ Finally, the application will generate a consolidated shopping list that combine
 | Data Type | Purpose                                               | Examples                                                       |
 | --------- | ----------------------------------------------------- | -------------------------------------------------------------- |
 | Double    | Stores decimal values for quantities.                 | fractional grocery quantities                                  |
-| String    | Stores names and text descriptions.                   | Grocery names, meal names, recipe names, categories       |
-| Integer   | Stores whole-number values.                           | IDs, whole-number quantities                         |
+| String    | Stores names and text descriptions.                   | Grocery names, meal names, recipe names, categories            |
+| Integer   | Stores whole-number values.                           | IDs, whole-number quantities                                   |
 | DayOfWeek | Represents the days of the recurring weekly schedule. | Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday |
 
 ## Phase 2: Planned Method Signatures
@@ -90,5 +90,5 @@ The application will use a JTabbedPane with tabs for recipes, meals, meal plan, 
 
 In order to start the Shopping List GUI program, you need to compile it and then run it with the following commands:
 
-1. `find src -name "*.java" -print0 | xargs -0 javac -d out`
+1. `find src -name "*.java" -print0 | xargs -0 javac -d out && cp -R src/img out/`
 2. `java -cp "out" Main`
