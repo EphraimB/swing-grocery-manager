@@ -35,7 +35,9 @@ public class IngredientsController {
     public void addIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
         NewIngredientDialog newIngredientDialog = new NewIngredientDialog(ingredientsPanel);
 
-        if (newIngredientDialog.getResult() == JOptionPane.OK_OPTION) {
+        int result = newIngredientDialog.showDialog(ingredientsPanel);
+
+        if (result == JOptionPane.OK_OPTION) {
             ingredientsTableModel.addIngredient(
                     new Ingredients(
                             0,

@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.Component;
 import java.awt.GridLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -16,7 +17,6 @@ public class NewIngredientDialog extends JPanel {
     private final JTextField ingredientField;
     private final JSpinner quantitySpinner;
     private final JComboBox<Unit> unitComboBox;
-    private final int result;
 
     public NewIngredientDialog(IngredientsPanel ingredientsPanel) {
         super(new GridLayout(3, 2));
@@ -33,9 +33,11 @@ public class NewIngredientDialog extends JPanel {
 
         add(new JLabel("Unit:"));
         add(unitComboBox);
+    }
 
-        result = JOptionPane.showConfirmDialog(
-                ingredientsPanel,
+    public int showDialog(Component parent) {
+        return JOptionPane.showConfirmDialog(
+                parent,
                 this,
                 "Add Ingredient",
                 JOptionPane.OK_CANCEL_OPTION,
@@ -53,9 +55,5 @@ public class NewIngredientDialog extends JPanel {
 
     public Unit getUnit() {
         return (Unit) unitComboBox.getSelectedItem();
-    }
-
-    public int getResult() {
-        return result;
     }
 }
