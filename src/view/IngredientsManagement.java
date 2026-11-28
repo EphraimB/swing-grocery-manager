@@ -13,15 +13,15 @@ import javax.swing.JPanel;
  */
 public class IngredientsManagement extends JPanel {
 
-    JButton addIngredientsButton, removeIngredientsButton;
+    IconButton addIngredientsButton, removeIngredientsButton;
 
     public IngredientsManagement() {
         // Add a button for adding a recipe
-        addIngredientsButton = new JButton("+");
+        addIngredientsButton = new IconButton("../img/add.png");
         add(addIngredientsButton);
 
         // Add a button for removing a recipe
-        removeIngredientsButton = new JButton("-");
+        removeIngredientsButton = new IconButton("../img/remove.png");
         removeIngredientsButton.setEnabled(false);
         add(removeIngredientsButton);
     }

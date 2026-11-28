@@ -13,7 +13,7 @@ import javax.swing.JPanel;
  */
 public class RecipeManagement extends JPanel {
 
-    JButton addRecipeButton, removeRecipeButton, editRecipeButton;
+    IconButton addRecipeButton, removeRecipeButton, editRecipeButton;
 
     public RecipeManagement() {
         // Add a button for adding a recipe

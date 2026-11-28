@@ -1,15 +1,12 @@
 package view;
 
+import controller.RecipeController;
 import java.awt.BorderLayout;
 import java.util.ArrayList;
-
-import javax.swing.BoxLayout;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
-
-import controller.RecipeController;
 import model.Recipe;
 import model.RecipeListModel;
 
@@ -26,7 +23,7 @@ public class RecipePanel extends JPanel {
     JList<Recipe> recipeList;
 
     public RecipePanel() {
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setLayout(new BorderLayout());
 
         // Add a panel for the +/|/- buttons
         RecipeManagement recipeManagement = new RecipeManagement();
