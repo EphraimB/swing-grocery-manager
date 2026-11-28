@@ -18,6 +18,9 @@ public class NewIngredientDialog extends JPanel {
     private final JSpinner quantitySpinner;
     private final JComboBox<Unit> unitComboBox;
 
+    private final String btnString1 = "Add Ingredient";
+    private final String btnString2 = "fuggedaboudit";
+
     public NewIngredientDialog(IngredientsPanel ingredientsPanel) {
         super(new GridLayout(3, 2));
 
@@ -36,12 +39,19 @@ public class NewIngredientDialog extends JPanel {
     }
 
     public int showDialog(Component parent) {
-        return JOptionPane.showConfirmDialog(
+        //Create an array specifying the number of dialog buttons
+        //and their text.
+        Object[] options = {btnString1, btnString2};
+
+        return JOptionPane.showOptionDialog(
                 parent,
                 this,
                 "Add Ingredient",
                 JOptionPane.OK_CANCEL_OPTION,
-                JOptionPane.PLAIN_MESSAGE
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                options,
+                options[0]
         );
     }
 

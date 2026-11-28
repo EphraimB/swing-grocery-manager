@@ -10,6 +10,9 @@ import view.NewIngredientDialog;
 
 public class IngredientsController {
 
+    private final String btnString1 = "Yes, sir!";
+    private final String btnString2 = "fuggedaboudit";
+
     public IngredientsController(IngredientsManagement ingredientsManagement, IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
         ingredientsManagement.getAddIngredientsButton().addActionListener(e -> {
             addIngredient(ingredientsTableModel, ingredientsPanel);
@@ -51,7 +54,18 @@ public class IngredientsController {
     }
 
     public void removeIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
-        int confirmOption = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove this ingredient?", "Remove ingredient", JOptionPane.YES_NO_OPTION);
+        Object[] options = {btnString1, btnString2};
+
+        int confirmOption = JOptionPane.showOptionDialog(
+                ingredientsPanel,
+                "Are you sure you want to remove this ingredient?",
+                "Remove ingredient",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
 
         if (confirmOption == JOptionPane.YES_OPTION) {
             ingredientsTableModel.removeIngredient(ingredientsPanel.getIngredientsTable().getSelectedRow());
