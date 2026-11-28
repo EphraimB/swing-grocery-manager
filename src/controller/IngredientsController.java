@@ -1,9 +1,10 @@
 package controller;
 
+import javax.swing.JList;
 import javax.swing.JOptionPane;
-
 import model.Ingredients;
 import model.IngredientsTableModel;
+import model.Recipe;
 import view.IngredientsManagement;
 import view.IngredientsPanel;
 import view.NewIngredientDialog;
@@ -13,9 +14,22 @@ public class IngredientsController {
     private final String btnString1 = "Yes, sir!";
     private final String btnString2 = "fuggedaboudit";
 
-    public IngredientsController(IngredientsManagement ingredientsManagement, IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
+    public IngredientsController(
+            IngredientsManagement ingredientsManagement,
+            IngredientsTableModel ingredientsTableModel,
+            IngredientsPanel ingredientsPanel,
+            JList<Recipe> recipeList
+    ) {
+        recipeList.addListSelectionListener(e -> {
+            if (recipeList.getSelectedIndex() >= 0) {
+                ingredientsPanel.showIngredients();
+            } else {
+                ingredientsPanel.showPlaceholder();
+            }
+        });
+
         ingredientsManagement.getAddIngredientsButton().addActionListener(e -> {
-            addIngredient(ingredientsTableModel, ingredientsPanel);
+            addIngredient(ingredientsTableModel, ingredientsPanel, recipeList.getSelectedIndex());
         });
 
         ingredientsManagement.getRemoveIngredientsButton().addActionListener(e -> {
@@ -35,7 +49,7 @@ public class IngredientsController {
         });
     }
 
-    public void addIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
+    public void addIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel, int selectedRecipe) {
         NewIngredientDialog newIngredientDialog = new NewIngredientDialog(ingredientsPanel);
 
         int result = newIngredientDialog.showDialog(ingredientsPanel);
@@ -44,7 +58,7 @@ public class IngredientsController {
             ingredientsTableModel.addIngredient(
                     new Ingredients(
                             0,
-                            1,
+                            selectedRecipe,
                             newIngredientDialog.getIngredient(),
                             newIngredientDialog.getQuantity(),
                             newIngredientDialog.getUnit()

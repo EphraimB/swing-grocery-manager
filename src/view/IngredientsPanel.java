@@ -2,14 +2,16 @@ package view;
 
 import controller.IngredientsController;
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.BoxLayout;
+import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import model.Ingredients;
 import model.IngredientsTableModel;
+import model.Recipe;
 
 /**
  *
@@ -21,23 +23,56 @@ import model.IngredientsTableModel;
  */
 public class IngredientsPanel extends JPanel {
 
+    private final CardLayout cardLayout = new CardLayout();
     private final JTable ingredientsTable;
+    private final JPanel contentPanel;
 
-    public IngredientsPanel() {
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    public IngredientsPanel(JList<Recipe> recipeList) {
+        setLayout(new BorderLayout());
+
+        contentPanel = new JPanel(cardLayout);
+
+        JPanel ingredientsContent = new JPanel(new BorderLayout());
 
         // Add a panel for the +/- buttons
         IngredientsManagement ingredientsManagement = new IngredientsManagement();
-        add(ingredientsManagement, BorderLayout.NORTH);
 
         List<Ingredients> ingredients = new ArrayList<>();
 
         IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(ingredients);
         ingredientsTable = new JTable(ingredientsTableModel);
 
-        IngredientsController ingredientsController = new IngredientsController(ingredientsManagement, ingredientsTableModel, this);
+        ingredientsContent.add(
+                new JScrollPane(ingredientsTable),
+                BorderLayout.CENTER
+        );
 
-        add(new JScrollPane(ingredientsTable), BorderLayout.CENTER);
+        contentPanel.add(ingredientsManagement, "ingredients");
+
+        ingredientsContent.add(ingredientsManagement, BorderLayout.NORTH);
+
+        IngredientsController ingredientsController = new IngredientsController(
+                ingredientsManagement,
+                ingredientsTableModel,
+                this,
+                recipeList
+        );
+
+        contentPanel.add(new IngredientsPlaceholder(), "placeholder");
+        contentPanel.add(ingredientsContent, "ingredients");
+
+        add(contentPanel, BorderLayout.CENTER);
+
+        cardLayout.show(contentPanel, "placeholder");
+    }
+
+    // Expose the fields
+    public void showIngredients() {
+        cardLayout.show(contentPanel, "ingredients");
+    }
+
+    public void showPlaceholder() {
+        cardLayout.show(contentPanel, "placeholder");
     }
 
     public JTable getIngredientsTable() {

@@ -16,3 +16,6 @@ I got help from ChatGPT for removing a row from the JTable:
 
 I used ChatGPT to help me find a cleaner way to make a custom JDialog:
 <https://chatgpt.com/share/6b0aba58-01d0-83e9-8ba5-dec3b69d20e0>
+
+I used ChatGPT to help me with switching between the ingredients placeholder and the table
+<https://chatgpt.com/share/6b0ae7a5-ab10-83ea-9a95-cda9495655b2>

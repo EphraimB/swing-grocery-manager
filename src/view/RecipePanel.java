@@ -25,7 +25,7 @@ public class RecipePanel extends JPanel {
     public RecipePanel() {
         setLayout(new BorderLayout());
 
-        // Add a panel for the +/|/- buttons
+        // Add a panel for the add/edit/remove buttons
         RecipeManagement recipeManagement = new RecipeManagement();
         add(recipeManagement, BorderLayout.NORTH);
 
@@ -35,6 +35,7 @@ public class RecipePanel extends JPanel {
         // Create a new JList with the recipe list model
         recipeList = new JList<>(recipeListModel);
 
+        // Initialize the controller
         RecipeController recipeController = new RecipeController(recipeManagement, recipeListModel, this);
 
         // Only allow one selection at a time
@@ -44,6 +45,7 @@ public class RecipePanel extends JPanel {
         add(new JScrollPane(recipeList), BorderLayout.CENTER);
     }
 
+    // Expose the recipe list
     public JList<Recipe> getRecipeList() {
         return recipeList;
     }

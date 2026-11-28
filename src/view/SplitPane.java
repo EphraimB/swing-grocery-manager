@@ -18,7 +18,8 @@ public class SplitPane extends JSplitPane {
 
         // Initialize both panels
         RecipePanel recipePanel = new RecipePanel();
-        IngredientsPanel ingredientsPanel = new IngredientsPanel();
+
+        IngredientsPanel ingredientsPanel = new IngredientsPanel(recipePanel.getRecipeList());
 
         // Set them
         setLeftComponent(recipePanel);
