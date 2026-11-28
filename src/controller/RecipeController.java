@@ -1,6 +1,10 @@
 package controller;
 
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 import model.Recipe;
 import model.RecipeListModel;
 import view.RecipeManagement;
@@ -8,9 +12,15 @@ import view.RecipePanel;
 
 public class RecipeController {
 
+    private final String addBtnString1 = "Add recipe";
+    private final String editBtnString1 = "Rename recipe";
+    private final String removeBtnString1 = "Yes, sir!";
+
+    private final String btnString2 = "fuggedaboudit";
+
     public RecipeController(RecipeManagement recipeManagement, RecipeListModel recipeListModel, RecipePanel recipePanel) {
         recipeManagement.getAddRecipeButton().addActionListener(e -> {
-            addRecipe(recipeListModel);
+            addRecipe(recipeListModel, recipePanel);
         });
 
         recipeManagement.getRemoveRecipeButton().addActionListener(e -> {
@@ -32,19 +42,71 @@ public class RecipeController {
         });
     }
 
-    public void addRecipe(RecipeListModel recipeListModel) {
-        String recipe = JOptionPane.showInputDialog("Enter a new recipe");
-        recipeListModel.addRecipe(new Recipe(recipeListModel.getSize(), recipe));
+    public void addRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel) {
+        JTextField addRecipeField = new JTextField(20);
+        Object[] options = {addBtnString1, btnString2};
+
+        JPanel addRecipePanel = new JPanel();
+        addRecipePanel.setLayout(new BoxLayout(addRecipePanel, BoxLayout.Y_AXIS));
+        addRecipePanel.add(new JLabel("Enter a recipe to rename it to"));
+        addRecipePanel.add(addRecipeField);
+
+        int result = JOptionPane.showOptionDialog(
+                recipePanel,
+                addRecipePanel,
+                "Add recipe",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (result == 0) {
+            String recipe = addRecipeField.getText();
+            recipeListModel.addRecipe(new Recipe(recipeListModel.getSize(), recipe));
+        }
     }
 
     public void editRecipeName(RecipeListModel recipeListModel, RecipePanel recipePanel) {
-        String recipe = JOptionPane.showInputDialog("Enter the name the recipe should be renamed to");
+        JTextField editRecipeField = new JTextField(20);
+        Object[] options = {editBtnString1, btnString2};
 
-        recipeListModel.updateRecipe(recipeListModel.getElementAt(recipePanel.getRecipeList().getSelectedIndex()), recipe);
+        JPanel editRecipePanel = new JPanel();
+        editRecipePanel.setLayout(new BoxLayout(editRecipePanel, BoxLayout.Y_AXIS));
+        editRecipePanel.add(new JLabel("Enter a new recipe"));
+        editRecipePanel.add(editRecipeField);
+
+        int result = JOptionPane.showOptionDialog(
+                recipePanel,
+                editRecipePanel,
+                "Edit recipe",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (result == 0) {
+            String recipe = editRecipeField.getText();
+            recipeListModel.updateRecipe(recipeListModel.getElementAt(recipePanel.getRecipeList().getSelectedIndex()), recipe);
+        }
     }
 
     public void removeRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel) {
-        int confirmOption = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove this recipe?", "Remove recipe", JOptionPane.YES_NO_OPTION);
+        Object[] options = {removeBtnString1, btnString2};
+
+        int confirmOption = JOptionPane.showOptionDialog(
+                recipePanel,
+                "Are you sure you want to remove this recipe?",
+                "Remove recipe",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
 
         if (confirmOption == JOptionPane.YES_OPTION) {
             recipeListModel.removeRecipe(recipePanel.getRecipeList().getSelectedIndex());
