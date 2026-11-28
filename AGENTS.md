@@ -22,3 +22,6 @@ I used ChatGPT to help me with switching between the ingredients placeholder and
 
 I got help from ChatGPT hiding table columns for show:
 <https://chatgpt.com/share/6b0af25f-8a98-83ea-8f9c-4b6e4b12fcbc>
+
+I used ChatGPT to style the Meals JList in a grid format:
+<https://chatgpt.com/share/6b0b4d9d-9728-83ea-b411-7b173b577abe>

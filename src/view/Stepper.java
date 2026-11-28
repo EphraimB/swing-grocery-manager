@@ -1,5 +1,6 @@
 package view;
 
+import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
@@ -20,7 +21,10 @@ public class Stepper extends JTabbedPane {
         // Adds a recipes tab with the master-detail split view displaying the recipes and its ingredients
         addTab("Recipes", splitPane);
 
-        // Adds a meals tab
+        // Adds a meals tab with a list
         addTab("Meals", mealsPanel);
+
+        // Adds a meal plan tab
+        addTab("Meal Plan", new JPanel());
     }
 }
