@@ -4,17 +4,15 @@ import javax.swing.JOptionPane;
 
 import model.Ingredients;
 import model.IngredientsTableModel;
-import model.RecipeListModel;
-import model.Unit;
 import view.IngredientsManagement;
 import view.IngredientsPanel;
-import view.RecipePanel;
+import view.NewIngredientDialog;
 
 public class IngredientsController {
 
     public IngredientsController(IngredientsManagement ingredientsManagement, IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
         ingredientsManagement.getAddIngredientsButton().addActionListener(e -> {
-            addIngredient(ingredientsTableModel);
+            addIngredient(ingredientsTableModel, ingredientsPanel);
         });
 
         ingredientsManagement.getRemoveIngredientsButton().addActionListener(e -> {
@@ -34,9 +32,20 @@ public class IngredientsController {
         });
     }
 
-    public void addIngredient(IngredientsTableModel ingredientsTableModel) {
-        String ingredient = JOptionPane.showInputDialog("Enter a new ingredient");
-        ingredientsTableModel.addIngredient(new Ingredients(1, 1, ingredient, 1, Unit.cups));
+    public void addIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
+        NewIngredientDialog newIngredientDialog = new NewIngredientDialog(ingredientsPanel);
+
+        if (newIngredientDialog.getResult() == JOptionPane.OK_OPTION) {
+            ingredientsTableModel.addIngredient(
+                    new Ingredients(
+                            0,
+                            1,
+                            newIngredientDialog.getIngredient(),
+                            newIngredientDialog.getQuantity(),
+                            newIngredientDialog.getUnit()
+                    )
+            );
+        }
     }
 
     public void removeIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel) {
