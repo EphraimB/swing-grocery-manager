@@ -5,6 +5,8 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.DefaultCellEditor;
+import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -12,6 +14,7 @@ import javax.swing.JTable;
 import model.Ingredients;
 import model.IngredientsTableModel;
 import model.Recipe;
+import model.Unit;
 import utils.AppFonts;
 
 /**
@@ -50,6 +53,14 @@ public class IngredientsPanel extends JPanel {
 
         // Create the JTable with the initialized table model
         ingredientsTable = new JTable(ingredientsTableModel);
+
+        // Adds a new unit combo box
+        JComboBox<Unit> unitComboBox = new JComboBox<>(Unit.values());
+
+        // Sets the unit combo box on the unit column
+        ingredientsTable.getColumnModel()
+                .getColumn(4)
+                .setCellEditor(new DefaultCellEditor(unitComboBox));
 
         // Sets the font to my handwriting
         ingredientsTable.setFont(AppFonts.text(30f));
