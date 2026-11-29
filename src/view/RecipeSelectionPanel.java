@@ -15,7 +15,7 @@ public class RecipeSelectionPanel extends JPanel {
     public RecipeSelectionPanel(RecipeListModel recipeListModel) {
         setLayout(new BorderLayout());
 
-        JLabel title = new JLabel("Select a recipe");
+        JLabel title = new JLabel("1. Select a recipe");
         title.setFont(AppFonts.text(50f));
         add(title, BorderLayout.NORTH);
 

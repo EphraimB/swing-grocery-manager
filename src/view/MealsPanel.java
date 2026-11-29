@@ -4,7 +4,6 @@ import controller.MealController;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
-import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JLabel;
@@ -30,16 +29,13 @@ public class MealsPanel extends JPanel {
     // Class field
     JList<Meals> mealList;
 
-    public MealsPanel() {
+    public MealsPanel(MealsListModel mealsListModel) {
         // Set to a Border Layout
         setLayout(new BorderLayout());
 
         // Add a panel for the add/edit/remove buttons
         MealManagement mealManagement = new MealManagement();
         add(mealManagement, BorderLayout.NORTH);
-
-        // Initialize the recipe list model
-        MealsListModel mealsListModel = new MealsListModel(new ArrayList<>());
 
         // Create a new JList with the recipe list model
         mealList = new JList<>(mealsListModel);

@@ -9,6 +9,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
+import model.MealsListModel;
 import model.RecipeListModel;
 import utils.AppFonts;
 
@@ -26,10 +27,13 @@ public class Stepper extends JTabbedPane {
         // Initialize the recipe list model
         RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
 
+        // Initialize the recipe list model
+        MealsListModel mealsListModel = new MealsListModel(new ArrayList<>());
+
         // Initialize the panels
         SplitPane splitPane = new SplitPane(this, recipeListModel);
-        MealsPanel mealsPanel = new MealsPanel();
-        AssignRecipesSplitPane assignRecipesSplitPane = new AssignRecipesSplitPane(recipeListModel);
+        MealsPanel mealsPanel = new MealsPanel(mealsListModel);
+        AssignRecipesSplitPane assignRecipesSplitPane = new AssignRecipesSplitPane(recipeListModel, mealsListModel);
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));
