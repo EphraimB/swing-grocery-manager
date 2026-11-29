@@ -21,11 +21,12 @@ import model.Unit;
  */
 public class NewIngredientDialog extends JPanel {
 
-    // Class fields
+    // Initialize the components
     private final JTextField ingredientField;
     private final JSpinner quantitySpinner;
     private final JComboBox<Unit> unitComboBox;
 
+    // Initialize the custom buttons text
     private final String btnString1 = "Add Ingredient";
     private final String btnString2 = "fuggedaboudit";
 

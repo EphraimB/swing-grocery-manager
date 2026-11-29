@@ -27,7 +27,7 @@ public class Stepper extends JTabbedPane {
         // Initialize the panels
         SplitPane splitPane = new SplitPane(this);
         MealsPanel mealsPanel = new MealsPanel();
-        MealPlanPanel mealPlanPanel = new MealPlanPanel();
+        AssignRecipesPanel assignRecipesPanel = new AssignRecipesPanel();
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));
@@ -36,13 +36,13 @@ public class Stepper extends JTabbedPane {
         addTab(recipes, splitPane);
 
         // Apply the customized tab
-        setTabComponentAt(0, createRecipeTab(0));
+        setTabComponentAt(0, createRecipeTab(0, "Recipes"));
 
         // Adds a meals tab with a list
         addTab("Meals", mealsPanel);
 
         // Adds a meal plan tab which contains a JTable and buttons for managing it
-        addTab("Meal Plan", mealPlanPanel);
+        addTab("Assign Recipes", assignRecipesPanel);
     }
 
     /**
@@ -52,7 +52,7 @@ public class Stepper extends JTabbedPane {
      *
      * @return The customized recipe tab
      */
-    private JPanel createRecipeTab(int count) {
+    private JPanel createRecipeTab(int count, String name) {
         // Add a JPanel with a Grid Bag Layout
         JPanel tab = new JPanel(new GridBagLayout());
 
@@ -60,13 +60,13 @@ public class Stepper extends JTabbedPane {
         tab.setOpaque(false);
 
         // Initialize the title
-        JLabel title = new JLabel("Recipes");
+        JLabel title = new JLabel(name);
 
         // Apply my handwriting
-        title.setFont(AppFonts.text(30f));
+        title.setFont(AppFonts.text(40f));
 
         // Center it vertically
-        title.setVerticalAlignment(SwingConstants.CENTER);
+        title.setVerticalAlignment(SwingConstants.BOTTOM);
 
         // Add the badge count JLabel
         JLabel badge = new JLabel(String.valueOf(count));
@@ -82,7 +82,7 @@ public class Stepper extends JTabbedPane {
         badge.setFont(AppFonts.text(25f));
 
         // Center it vertically
-        badge.setVerticalAlignment(SwingConstants.CENTER);
+        badge.setVerticalAlignment(SwingConstants.BOTTOM);
 
         // Creates an empty border
         badge.setBorder(BorderFactory.createEmptyBorder(2, 6, 2, 6));
@@ -113,6 +113,6 @@ public class Stepper extends JTabbedPane {
 
     // Helper for updating the recipe badge count on the badge
     public void setRecipeBadge(int recipeCount) {
-        setTabComponentAt(0, createRecipeTab(recipeCount));
+        setTabComponentAt(0, createRecipeTab(recipeCount, "Recipes"));
     }
 }
