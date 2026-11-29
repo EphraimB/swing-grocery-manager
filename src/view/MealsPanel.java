@@ -1,8 +1,10 @@
 package view;
 
+import controller.MealController;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
 import java.util.ArrayList;
-
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JLabel;
@@ -11,19 +13,25 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
-
-import controller.MealController;
-import java.awt.Color;
-import java.awt.Component;
 import model.Meals;
 import model.MealsListModel;
 import utils.AppFonts;
 
+/**
+ *
+ * MealPanel.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The panel for the meals
+ */
 public class MealsPanel extends JPanel {
 
+    // Class field
     JList<Meals> mealList;
 
     public MealsPanel() {
+        // Set to a Border Layout
         setLayout(new BorderLayout());
 
         // Add a panel for the add/edit/remove buttons
@@ -35,14 +43,19 @@ public class MealsPanel extends JPanel {
 
         // Create a new JList with the recipe list model
         mealList = new JList<>(mealsListModel);
+
+        // Apply my handwriting
         mealList.setFont(AppFonts.text(30f));
 
+        // Style the list in a grid
         mealList.setLayoutOrientation(JList.HORIZONTAL_WRAP);
         mealList.setVisibleRowCount(0);
 
+        // Make the cells bigger
         mealList.setFixedCellWidth(150);
         mealList.setFixedCellHeight(100);
 
+        // Put borders around the cells
         mealList.setCellRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(
