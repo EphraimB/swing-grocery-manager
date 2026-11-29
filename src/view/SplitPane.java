@@ -25,5 +25,8 @@ public class SplitPane extends JSplitPane {
         // Set them
         setLeftComponent(recipePanel);
         setRightComponent(ingredientsPanel);
+
+        setResizeWeight(0.50);
+        setDividerSize(0);
     }
 }

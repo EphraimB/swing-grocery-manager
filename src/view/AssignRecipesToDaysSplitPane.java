@@ -16,5 +16,6 @@ public class AssignRecipesToDaysSplitPane extends JSplitPane {
         setBottomComponent(daysSelectionPanel);
 
         setResizeWeight(0.90);
+        setDividerSize(0);
     }
 }
