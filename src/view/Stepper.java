@@ -65,6 +65,7 @@ public class Stepper extends JTabbedPane {
         // Adds a meal plan tab which contains a JTable and buttons for managing it
         addTab("Assign Recipes", assignRecipesToDaysSplitPane);
 
+        // Adds a Meal Plan tab with a JTable
         addTab("Meal Plan", mealPlanPanel);
     }
 
