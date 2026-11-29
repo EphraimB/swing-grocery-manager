@@ -3,11 +3,13 @@ package view;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
+import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
+import model.RecipeListModel;
 import utils.AppFonts;
 
 /**
@@ -20,20 +22,20 @@ import utils.AppFonts;
  */
 public class Stepper extends JTabbedPane {
 
-    // Initialize recipes
-    private final String recipes = "Recipes";
-
     public Stepper() {
+        // Initialize the recipe list model
+        RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
+
         // Initialize the panels
-        SplitPane splitPane = new SplitPane(this);
+        SplitPane splitPane = new SplitPane(this, recipeListModel);
         MealsPanel mealsPanel = new MealsPanel();
-        AssignRecipesPanel assignRecipesPanel = new AssignRecipesPanel();
+        AssignRecipesSplitPane assignRecipesSplitPane = new AssignRecipesSplitPane(recipeListModel);
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));
 
         // Adds a recipes tab with the master-detail split view displaying the recipes and its ingredients
-        addTab(recipes, splitPane);
+        addTab("Recipes", splitPane);
 
         // Apply the customized tab
         setTabComponentAt(0, createRecipeTab(0, "Recipes"));
@@ -42,7 +44,7 @@ public class Stepper extends JTabbedPane {
         addTab("Meals", mealsPanel);
 
         // Adds a meal plan tab which contains a JTable and buttons for managing it
-        addTab("Assign Recipes", assignRecipesPanel);
+        addTab("Assign Recipes", assignRecipesSplitPane);
     }
 
     /**

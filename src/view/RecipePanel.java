@@ -2,7 +2,6 @@ package view;
 
 import controller.RecipeController;
 import java.awt.BorderLayout;
-import java.util.ArrayList;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -23,16 +22,13 @@ public class RecipePanel extends JPanel {
 
     JList<Recipe> recipeList;
 
-    public RecipePanel(Stepper stepper) {
+    public RecipePanel(Stepper stepper, RecipeListModel recipeListModel) {
         // Set to a border layout
         setLayout(new BorderLayout());
 
         // Add a panel for the add/edit/remove buttons
         RecipeManagement recipeManagement = new RecipeManagement();
         add(recipeManagement, BorderLayout.NORTH);
-
-        // Initialize the recipe list model
-        RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
 
         // Create a new JList with the recipe list model
         recipeList = new JList<>(recipeListModel);
