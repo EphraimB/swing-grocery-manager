@@ -6,8 +6,21 @@ import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
+/**
+ *
+ * Photo.java
+ *
+ * Author: Ephraim Becker
+ *
+ * Adds a photo
+ */
 public class Photo extends JLabel {
 
+    /**
+     * Loads the photo from the image path and displays it
+     *
+     * @param imagePath The photo to load
+     */
     public Photo(String imagePath) {
         try {
             // Reads the image
