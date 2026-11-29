@@ -3,6 +3,7 @@ package model;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import javax.swing.table.AbstractTableModel;
 
 /**
@@ -66,19 +67,19 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 3 ->
                 mealPlanModel.getMeal().getName();
             case 4 ->
-                mealPlanModel.getRecipes(DayOfWeek.SUNDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.SUNDAY));
             case 5 ->
-                mealPlanModel.getRecipes(DayOfWeek.MONDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.MONDAY));
             case 6 ->
-                mealPlanModel.getRecipes(DayOfWeek.TUESDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.TUESDAY));
             case 7 ->
-                mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY));
             case 8 ->
-                mealPlanModel.getRecipes(DayOfWeek.THURSDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.THURSDAY));
             case 9 ->
-                mealPlanModel.getRecipes(DayOfWeek.FRIDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.FRIDAY));
             case 10 ->
-                mealPlanModel.getRecipes(DayOfWeek.SATURDAY);
+                formatRecipes(mealPlanModel.getRecipes(DayOfWeek.SATURDAY));
             default ->
                 null;
         };
@@ -96,19 +97,19 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 3 ->
                 String.class;
             case 4 ->
-                List.class;
+                String.class;
             case 5 ->
-                List.class;
+                String.class;
             case 6 ->
-                List.class;
+                String.class;
             case 7 ->
-                List.class;
+                String.class;
             case 8 ->
-                List.class;
+                String.class;
             case 9 ->
-                List.class;
+                String.class;
             case 10 ->
-                List.class;
+                String.class;
             default ->
                 Object.class;
         };
@@ -150,5 +151,11 @@ public class MealPlanTableModel extends AbstractTableModel {
     public void removeMealPlan(int id) {
         // Removes the meal plans at the id
         mealPlans.removeIf(mealPlan -> mealPlan.getId() == id);
+    }
+
+    public String formatRecipes(List<Recipe> recipes) {
+        return recipes.stream()
+                .map(Recipe::getName)
+                .collect(Collectors.joining(", "));
     }
 }
