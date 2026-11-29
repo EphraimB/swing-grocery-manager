@@ -18,7 +18,7 @@ public class AssignRecipesController {
             RecipeListModel recipeListModel
     ) {
 
-        minimumRequirementsForButtonEnabled(assignRecipesSplitPane, daysSelectionPanel, mealPlanTableModel);
+        minimumRequirementsForButtonEnabled(assignRecipesSplitPane, daysSelectionPanel);
 
         daysSelectionPanel.getAddToMealPlanButton().addActionListener(e -> {
             addToMealPlan(mealPlanTableModel, assignRecipesSplitPane, daysSelectionPanel, recipeListModel);
@@ -38,7 +38,7 @@ public class AssignRecipesController {
                 .setEnabled(hasRecipe && hasMeal && hasDay);
     }
 
-    private void minimumRequirementsForButtonEnabled(AssignRecipesSplitPane assignRecipesSplitPane, DaysSelectionPanel daysSelectionPanel, MealPlanTableModel mealPlanTableModel) {
+    private void minimumRequirementsForButtonEnabled(AssignRecipesSplitPane assignRecipesSplitPane, DaysSelectionPanel daysSelectionPanel) {
         assignRecipesSplitPane.getRecipesList().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
