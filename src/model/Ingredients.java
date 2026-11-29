@@ -1,13 +1,31 @@
 package model;
 
+/**
+ *
+ * Ingredients.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The ingredients model
+ */
 public class Ingredients {
 
+    // Class fields
     private int id;
     private int recipeId;
     private String ingredient;
     private double quantity;
     private Unit unit;
 
+    /**
+     * Constructor
+     *
+     * @param id The ingredient id
+     * @param recipeId The recipe id
+     * @param ingredient The ingredient
+     * @param quantity The quantity
+     * @param unit The unit
+     */
     public Ingredients(int id, int recipeId, String ingredient, double quantity, Unit unit) {
         this.id = id;
         this.recipeId = recipeId;

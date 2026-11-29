@@ -1,6 +1,6 @@
 package view;
 
-import javax.swing.JTable;
+import javax.swing.JPanel;
 
 /**
  *
@@ -10,9 +10,9 @@ import javax.swing.JTable;
  *
  * The table for the meal plan
  */
-public class MealPlanTable extends JTable {
+public class MealPlanPanel extends JPanel {
 
-    public MealPlanTable() {
-
+    public MealPlanPanel() {
+        
     }
 }

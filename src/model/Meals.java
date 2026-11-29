@@ -1,7 +1,16 @@
 package model;
 
+/**
+ *
+ * Meals.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The meals model
+ */
 public class Meals {
 
+    // Class fields
     private int id;
     private String name;
 

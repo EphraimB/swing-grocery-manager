@@ -1,7 +1,16 @@
 package model;
 
+/**
+ *
+ * Recipe.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The recipe model
+ */
 public class Recipe {
 
+    // Class fields
     private int id;
     private String name;
 

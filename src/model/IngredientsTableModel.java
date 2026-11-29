@@ -4,8 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
+/**
+ *
+ * IngredientsTableModel.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The ingredients table model
+ */
 public class IngredientsTableModel extends AbstractTableModel {
 
+    // Initialize id to 1
     private int id = 1;
 
     // Class fields
@@ -13,15 +22,26 @@ public class IngredientsTableModel extends AbstractTableModel {
         "id", "Recipe id", "Ingredients", "Quantity", "Units"
     };
 
+    // Initialize an allIngredients and a filtered ingredients ArrayList
     private List<Ingredients> allIngredients = new ArrayList<>();
     private final List<Ingredients> ingredients = new ArrayList<>();
 
+    /**
+     * Constructor
+     *
+     * @param ingredients The list of ingredients
+     */
     public IngredientsTableModel(List<Ingredients> ingredients) {
         // Sets the ingredients to a copy of the ingredients
         this.allIngredients = copyIngredients(ingredients);
 
     }
 
+    /**
+     * Filtered the ingredients by the recipe id
+     *
+     * @param recipeId The recipe id to filter by
+     */
     public void filterByRecipe(int recipeId) {
         // Clears currently displayed ingredients
         ingredients.clear();
@@ -40,6 +60,13 @@ public class IngredientsTableModel extends AbstractTableModel {
         fireTableDataChanged();
     }
 
+    /**
+     * Copies the ingredients to a new ArrayList
+     *
+     * @param ingredients The ingredients to copy
+     *
+     * @return The newly copied ingredients
+     */
     private static List<Ingredients> copyIngredients(List<Ingredients> ingredients) {
         // Initializes an ArrayList with a size of the capacity of the ingredients
         List<Ingredients> copy = new ArrayList<>(ingredients.size());
@@ -132,7 +159,7 @@ public class IngredientsTableModel extends AbstractTableModel {
 
     @Override
     public boolean isCellEditable(int row, int col) {
-        // Makes every column except the first one editable
+        // Makes every column except the first two editable
         return col > 1;
     }
 
@@ -142,11 +169,20 @@ public class IngredientsTableModel extends AbstractTableModel {
      * @param ingredient The ingredient model
      */
     public void addIngredient(Ingredients ingredient) {
+        // Sets the id to be auto incrementing
         ingredient.setId(id++);
+
+        // Adds the ingredient to the allIngredients ArrayList
         allIngredients.add(ingredient);
     }
 
+    /**
+     * Removes the ingredient at the id
+     *
+     * @param id The id to remove the ingredient
+     */
     public void removeIngredient(int id) {
+        // Removes the ingredient at the id at both the regular and filtered ArrayList
         allIngredients.removeIf(ingredient -> ingredient.getId() == id);
         ingredients.removeIf(ingredient -> ingredient.getId() == id);
     }

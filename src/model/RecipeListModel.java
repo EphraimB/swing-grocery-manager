@@ -4,6 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.DefaultListModel;
 
+/**
+ *
+ * RecipeListModel.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The recipe list model
+ */
 public class RecipeListModel extends DefaultListModel<Recipe> {
 
     // Class field
@@ -50,10 +58,14 @@ public class RecipeListModel extends DefaultListModel<Recipe> {
      * @param id
      */
     public void removeRecipe(int id) {
+        // Removes from the model
         remove(id);
 
+        // Loops through the recipes
         for (int i = 0; i < recipes.size(); i++) {
+            // Checks if the index is equaled to the id
             if (i == id) {
+                // Removes the recipe from the ArrayList
                 recipes.remove(recipes.get(i));
             }
         }

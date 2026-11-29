@@ -27,6 +27,7 @@ public class Stepper extends JTabbedPane {
         // Initialize the panels
         SplitPane splitPane = new SplitPane(this);
         MealsPanel mealsPanel = new MealsPanel();
+        MealPlanPanel mealPlanPanel = new MealPlanPanel();
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));
@@ -40,8 +41,8 @@ public class Stepper extends JTabbedPane {
         // Adds a meals tab with a list
         addTab("Meals", mealsPanel);
 
-        // Adds a meal plan tab which contains a JTable
-        addTab("Meal Plan", new JPanel());
+        // Adds a meal plan tab which contains a JTable and buttons for managing it
+        addTab("Meal Plan", mealPlanPanel);
     }
 
     /**
