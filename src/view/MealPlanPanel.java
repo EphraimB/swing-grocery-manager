@@ -1,6 +1,9 @@
 package view;
 
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import model.MealPlanTableModel;
 
 /**
  *
@@ -12,7 +15,10 @@ import javax.swing.JPanel;
  */
 public class MealPlanPanel extends JPanel {
 
-    public MealPlanPanel() {
-        
+    public MealPlanPanel(MealPlanTableModel mealPlanTableModel) {
+        // Create the JTable with the initialized table model
+        JTable ingredientsTable = new JTable(mealPlanTableModel);
+
+        add(new JScrollPane(ingredientsTable));
     }
 }
