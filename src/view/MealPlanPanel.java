@@ -25,9 +25,17 @@ public class MealPlanPanel extends JPanel {
         JTable mealPlanTable = new JTable(mealPlanTableModel);
         mealPlanTable.setFont(AppFonts.text(25f));
 
-        for (int i = 4; i <= 10; i++) {
+        // Create the renderer
+        WrappedTextRenderer wrappedTextRenderer = new WrappedTextRenderer();
+
+        // Apply it to the day columns
+        for (int column = 4; column <= 10; column++) {
             mealPlanTable.getColumnModel()
-                    .getColumn(i)
+                    .getColumn(column)
+                    .setCellRenderer(wrappedTextRenderer);
+
+            mealPlanTable.getColumnModel()
+                    .getColumn(column)
                     .setPreferredWidth(200);
         }
 
