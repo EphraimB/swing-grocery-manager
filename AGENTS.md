@@ -31,3 +31,6 @@ I got help with using an EnumMap through ChatGPT:
 
 I decided to have fun and have my hand traced drawing in the placeholder but needed ChatGPT for help:
 <https://chatgpt.com/share/6b0c035b-7a70-83e9-884b-8ea0a6ddb9a6>
+
+I wasn't sure how I was supposed to get the class of `Map<DayOfWeek, List<Recipe>>` so ChatGPT helped me:
+<https://chatgpt.com/share/6b0c2690-9c74-83e9-9401-244f76b423f5>

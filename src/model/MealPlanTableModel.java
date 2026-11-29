@@ -1,8 +1,18 @@
 package model;
 
+import java.time.DayOfWeek;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
+/**
+ *
+ * MealPlanTableModel.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The meal plan table model
+ */
 public class MealPlanTableModel extends AbstractTableModel {
 
     // Initialize the column names for the table
@@ -10,7 +20,114 @@ public class MealPlanTableModel extends AbstractTableModel {
         "id", "Meal", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
     };
 
-    public MealPlanTableModel(List<MealPlan> mealPlans) {
+    // Initialize the meal plans ArrayList
+    private final List<MealPlan> mealPlans = new ArrayList<>();
 
+    /**
+     * Constructor
+     *
+     * @param mealPlans The list of meal plans to copy
+     */
+    public MealPlanTableModel(List<MealPlan> mealPlans) {
+        this.mealPlans.addAll(mealPlans);
+    }
+
+    @Override
+    public int getRowCount() {
+        return mealPlans.size();
+    }
+
+    @Override
+    public int getColumnCount() {
+        return columnNames.length;
+    }
+
+    @Override
+    public String getColumnName(int column) {
+        // Returns the column names
+        return columnNames[column];
+    }
+
+    @Override
+    public Object getValueAt(int row, int col) {
+        MealPlan mealPlanModel = mealPlans.get(row);
+
+        // Returns the correct column accordingly
+        return switch (col) {
+            case 0 ->
+                mealPlanModel.getId();
+            case 1 ->
+                mealPlanModel.getMeal();
+            case 2 ->
+                mealPlanModel.getRecipes(DayOfWeek.SUNDAY);
+            case 3 ->
+                mealPlanModel.getRecipes(DayOfWeek.MONDAY);
+            case 4 ->
+                mealPlanModel.getRecipes(DayOfWeek.TUESDAY);
+            case 5 ->
+                mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY);
+            case 6 ->
+                mealPlanModel.getRecipes(DayOfWeek.THURSDAY);
+            case 7 ->
+                mealPlanModel.getRecipes(DayOfWeek.FRIDAY);
+            case 8 ->
+                mealPlanModel.getRecipes(DayOfWeek.SATURDAY);
+            default ->
+                null;
+        };
+    }
+
+    @Override
+    public void setValueAt(Object value, int row, int col) {
+        MealPlan mealPlanModel = mealPlans.get(row);
+
+        // Sets the values of the columns accordingly to the column value
+        switch (col) {
+            case 1 ->
+                mealPlanModel.setMeal(value.toString());
+            case 2 ->
+                mealPlanModel.setRecipe(DayOfWeek.SUNDAY, (Recipe) value);
+            case 3 ->
+                mealPlanModel.setRecipe(DayOfWeek.MONDAY, (Recipe) value);
+            case 4 ->
+                mealPlanModel.setRecipe(DayOfWeek.TUESDAY, (Recipe) value);
+            case 5 ->
+                mealPlanModel.setRecipe(DayOfWeek.WEDNESDAY, (Recipe) value);
+            case 6 ->
+                mealPlanModel.setRecipe(DayOfWeek.THURSDAY, (Recipe) value);
+            case 7 ->
+                mealPlanModel.setRecipe(DayOfWeek.FRIDAY, (Recipe) value);
+            case 8 ->
+                mealPlanModel.setRecipe(DayOfWeek.SATURDAY, (Recipe) value);
+        }
+
+        // Updates the table cells
+        fireTableCellUpdated(row, col);
+    }
+
+    @Override
+    public Class<?> getColumnClass(int column) {
+        return switch (column) {
+            case 0 ->
+                Integer.class;
+            case 1 ->
+                String.class;
+            case 2 ->
+                List.class;
+            case 3 ->
+                List.class;
+            case 4 ->
+                List.class;
+            case 5 ->
+                List.class;
+            case 6 ->
+                List.class;
+            case 7 ->
+                List.class;
+            case 8 ->
+                List.class;
+            default ->
+                Object.class;
+        };
     }
 }
