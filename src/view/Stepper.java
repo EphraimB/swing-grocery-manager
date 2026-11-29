@@ -34,6 +34,7 @@ public class Stepper extends JTabbedPane {
         SplitPane splitPane = new SplitPane(this, recipeListModel);
         MealsPanel mealsPanel = new MealsPanel(mealsListModel);
         AssignRecipesSplitPane assignRecipesSplitPane = new AssignRecipesSplitPane(recipeListModel, mealsListModel);
+        AssignRecipesToDaysSplitPane assignRecipesToDaysSplitPane = new AssignRecipesToDaysSplitPane(assignRecipesSplitPane);
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));
@@ -48,7 +49,7 @@ public class Stepper extends JTabbedPane {
         addTab("Meals", mealsPanel);
 
         // Adds a meal plan tab which contains a JTable and buttons for managing it
-        addTab("Assign Recipes", assignRecipesSplitPane);
+        addTab("Assign Recipes", assignRecipesToDaysSplitPane);
     }
 
     /**
