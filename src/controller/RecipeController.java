@@ -9,6 +9,7 @@ import model.Recipe;
 import model.RecipeListModel;
 import view.RecipeManagement;
 import view.RecipePanel;
+import view.Stepper;
 
 public class RecipeController {
 
@@ -18,13 +19,18 @@ public class RecipeController {
 
     private final String btnString2 = "fuggedaboudit";
 
-    public RecipeController(RecipeManagement recipeManagement, RecipeListModel recipeListModel, RecipePanel recipePanel) {
+    public RecipeController(
+            RecipeManagement recipeManagement,
+            RecipeListModel recipeListModel,
+            RecipePanel recipePanel,
+            Stepper stepper
+    ) {
         recipeManagement.getAddRecipeButton().addActionListener(e -> {
-            addRecipe(recipeListModel, recipePanel);
+            addRecipe(recipeListModel, recipePanel, stepper);
         });
 
         recipeManagement.getRemoveRecipeButton().addActionListener(e -> {
-            removeRecipe(recipeListModel, recipePanel);
+            removeRecipe(recipeListModel, recipePanel, stepper);
         });
 
         recipeManagement.getEditRecipeButton().addActionListener(e -> {
@@ -42,7 +48,7 @@ public class RecipeController {
         });
     }
 
-    public void addRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel) {
+    public void addRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel, Stepper stepper) {
         JTextField addRecipeField = new JTextField(20);
         Object[] options = {addBtnString1, btnString2};
 
@@ -65,6 +71,8 @@ public class RecipeController {
         if (result == 0) {
             String recipe = addRecipeField.getText();
             recipeListModel.addRecipe(new Recipe(recipeListModel.getSize(), recipe));
+
+            stepper.setRecipeBadge(recipeListModel.getSize());
         }
     }
 
@@ -94,7 +102,7 @@ public class RecipeController {
         }
     }
 
-    public void removeRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel) {
+    public void removeRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel, Stepper stepper) {
         Object[] options = {removeBtnString1, btnString2};
 
         int confirmOption = JOptionPane.showOptionDialog(
@@ -110,6 +118,8 @@ public class RecipeController {
 
         if (confirmOption == JOptionPane.YES_OPTION) {
             recipeListModel.removeRecipe(recipePanel.getRecipeList().getSelectedIndex());
+
+            stepper.setRecipeBadge(recipeListModel.getSize());
         }
     }
 }

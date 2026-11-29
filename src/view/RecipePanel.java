@@ -23,7 +23,7 @@ public class RecipePanel extends JPanel {
 
     JList<Recipe> recipeList;
 
-    public RecipePanel() {
+    public RecipePanel(Stepper stepper) {
         setLayout(new BorderLayout());
 
         // Add a panel for the add/edit/remove buttons
@@ -38,7 +38,7 @@ public class RecipePanel extends JPanel {
         recipeList.setFont(AppFonts.text(30f));
 
         // Initialize the controller
-        RecipeController recipeController = new RecipeController(recipeManagement, recipeListModel, this);
+        RecipeController recipeController = new RecipeController(recipeManagement, recipeListModel, this, stepper);
 
         // Only allow one selection at a time
         recipeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
