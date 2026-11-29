@@ -1,23 +1,38 @@
 package view;
 
+import java.awt.Component;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
-import javax.swing.SwingConstants;
-
+import javax.swing.JPanel;
 import utils.AppFonts;
 
-public class IngredientsPlaceholder extends JLabel {
+public class IngredientsPlaceholder extends JPanel {
 
     public IngredientsPlaceholder() {
-        super("Uhhh... You need to pick a recipe first!");
+        // Sets the layout to a BoxLayout where it goes from top to bottom
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
+        // Initializes the drawing trace of my hand
+        Photo handPhoto = new Photo("/img/hand.png");
 
-        // Sets the font to my custom handwriting font
-        setFont(AppFonts.text(40f));
+        // Horizontally centers it
+        handPhoto.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // Horizontally centers the font
-        setHorizontalAlignment(SwingConstants.CENTER);
-        setVerticalAlignment(SwingConstants.CENTER);
+        // Initializes the text
+        JLabel textLabel = new JLabel("Uhhh... You need to pick a recipe first!");
+
+        // Adds my handwriting to the text
+        textLabel.setFont(AppFonts.text(40f));
+
+        // Horizontally centers it
+        textLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        // Adds the components
+        add(Box.createVerticalGlue());
+        add(handPhoto);
+        add(Box.createVerticalStrut(15));
+        add(textLabel);
+        add(Box.createVerticalGlue());
     }
 }
