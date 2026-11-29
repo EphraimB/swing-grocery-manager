@@ -1,5 +1,6 @@
 package view;
 
+import controller.AssignRecipesController;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
@@ -9,6 +10,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
+import model.MealPlanTableModel;
 import model.MealsListModel;
 import model.RecipeListModel;
 import utils.AppFonts;
@@ -30,11 +32,17 @@ public class Stepper extends JTabbedPane {
         // Initialize the recipe list model
         MealsListModel mealsListModel = new MealsListModel(new ArrayList<>());
 
+        // Initialize the meal plan table model
+        MealPlanTableModel mealPlanTableModel = new MealPlanTableModel(new ArrayList<>());
+
         // Initialize the panels
         SplitPane splitPane = new SplitPane(this, recipeListModel);
         MealsPanel mealsPanel = new MealsPanel(mealsListModel);
         AssignRecipesSplitPane assignRecipesSplitPane = new AssignRecipesSplitPane(recipeListModel, mealsListModel);
         AssignRecipesToDaysSplitPane assignRecipesToDaysSplitPane = new AssignRecipesToDaysSplitPane(assignRecipesSplitPane);
+
+        // Initialize the Assign Recipes Controller
+        AssignRecipesController assignRecipesController = new AssignRecipesController(assignRecipesToDaysSplitPane.getAddToMealPlanButton(), mealPlanTableModel);
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));

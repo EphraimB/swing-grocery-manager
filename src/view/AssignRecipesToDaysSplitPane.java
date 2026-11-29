@@ -1,15 +1,16 @@
 package view;
 
+import javax.swing.JButton;
 import javax.swing.JSplitPane;
 
 public class AssignRecipesToDaysSplitPane extends JSplitPane {
 
+    // Initialize the days selection panel
+    DaysSelectionPanel daysSelectionPanel = new DaysSelectionPanel();
+
     public AssignRecipesToDaysSplitPane(AssignRecipesSplitPane assignRecipesSplitPane) {
         // Split vertically
         super(JSplitPane.VERTICAL_SPLIT);
-
-        // Initialize the days selection panel
-        DaysSelectionPanel daysSelectionPanel = new DaysSelectionPanel();
 
         // Set the components
         setTopComponent(assignRecipesSplitPane);
@@ -17,5 +18,9 @@ public class AssignRecipesToDaysSplitPane extends JSplitPane {
 
         setResizeWeight(0.90);
         setDividerSize(0);
+    }
+
+    public JButton getAddToMealPlanButton() {
+        return daysSelectionPanel.getAddToMealPlanButton();
     }
 }

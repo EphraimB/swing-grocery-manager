@@ -11,7 +11,9 @@ import utils.AppFonts;
 
 public class DaysSelectionPanel extends JPanel {
 
-    private JCheckBox sunday, monday, tuesday, wednesday, thursday, friday, saturday;
+    JButton addToMealPlanButton;
+
+    private final JCheckBox sunday, monday, tuesday, wednesday, thursday, friday, saturday;
 
     public DaysSelectionPanel() {
         setLayout(new BorderLayout());
@@ -53,8 +55,12 @@ public class DaysSelectionPanel extends JPanel {
 
         add(checkboxPanel, BorderLayout.CENTER);
 
-        JButton addToMealPlanButton = new JButton("Add to Meal Plan");
+        addToMealPlanButton = new JButton("Add to Meal Plan");
         addToMealPlanButton.setEnabled(false);
         add(addToMealPlanButton, BorderLayout.SOUTH);
+    }
+
+    public JButton getAddToMealPlanButton() {
+        return addToMealPlanButton;
     }
 }

@@ -15,6 +15,8 @@ import javax.swing.table.AbstractTableModel;
  */
 public class MealPlanTableModel extends AbstractTableModel {
 
+    int id = 1;
+
     // Initialize the column names for the table
     private final String[] columnNames = {
         "id", "Meal", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
@@ -129,5 +131,28 @@ public class MealPlanTableModel extends AbstractTableModel {
             default ->
                 Object.class;
         };
+    }
+
+    /**
+     * Adds a meal plan to the model
+     *
+     * @param mealPlan The meal plan model
+     */
+    public void addToMealPlan(MealPlan mealPlan) {
+        // Sets the id to be auto incrementing
+        mealPlan.setId(id++);
+
+        // Adds the meal plan to the mealPlan ArrayList
+        mealPlan.add(mealPlan);
+    }
+
+    /**
+     * Removes the meal plan at the id
+     *
+     * @param id The id to remove the ingredient
+     */
+    public void removeMealPlan(int id) {
+        // Removes the meal plans at the id
+        mealPlans.removeIf(mealPlan -> mealPlan.getId() == id);
     }
 }
