@@ -84,34 +84,6 @@ public class MealPlanTableModel extends AbstractTableModel {
         };
     }
 
-    // @Override
-    // public void setValueAt(Object value, int row, int col) {
-    //     // Gets the row of the meal plan
-    //     MealPlan mealPlanModel = mealPlans.get(row);
-    //     // Sets the values of the columns accordingly to the column value
-    //     switch (col) {
-    //         case 1 ->
-    //             mealPlanModel.setMeal((Meals) value);
-    //         case 2 ->
-    //             mealPlanModel.setMeal((int) value).setId(value);
-    //         case 3 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.SUNDAY, (Recipe) value);
-    //         case 4 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.MONDAY, (Recipe) value);
-    //         case 5 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.TUESDAY, (Recipe) value);
-    //         case 6 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.WEDNESDAY, (Recipe) value);
-    //         case 7 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.THURSDAY, (Recipe) value);
-    //         case 8 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.FRIDAY, (Recipe) value);
-    //         case 9 ->
-    //             mealPlanModel.setRecipe(DayOfWeek.SATURDAY, (Recipe) value);
-    //     }
-    //     // Updates the table cells
-    //     fireTableCellUpdated(row, col);
-    // }
     @Override
     public Class<?> getColumnClass(int column) {
         return switch (column) {
