@@ -7,6 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import model.Recipe;
 import model.RecipeListModel;
+import utils.AppFonts;
 import view.RecipeManagement;
 import view.RecipePanel;
 import view.Stepper;
@@ -50,11 +51,16 @@ public class RecipeController {
 
     public void addRecipe(RecipeListModel recipeListModel, RecipePanel recipePanel, Stepper stepper) {
         JTextField addRecipeField = new JTextField(20);
+
         Object[] options = {addBtnString1, btnString2};
 
         JPanel addRecipePanel = new JPanel();
         addRecipePanel.setLayout(new BoxLayout(addRecipePanel, BoxLayout.Y_AXIS));
-        addRecipePanel.add(new JLabel("Enter a new recipe"));
+
+        JLabel newRecipeLabel = new JLabel("Enter a new recipe");
+        newRecipeLabel.setFont(AppFonts.text(40f));
+        addRecipePanel.add(newRecipeLabel);
+
         addRecipePanel.add(addRecipeField);
 
         int result = JOptionPane.showOptionDialog(
@@ -82,7 +88,11 @@ public class RecipeController {
 
         JPanel editRecipePanel = new JPanel();
         editRecipePanel.setLayout(new BoxLayout(editRecipePanel, BoxLayout.Y_AXIS));
-        editRecipePanel.add(new JLabel("Enter a recipe to rename it to"));
+
+        JLabel editRecipeLabel = new JLabel("Enter a recipe to rename it to");
+        editRecipePanel.add(editRecipeLabel);
+        editRecipeLabel.setFont(AppFonts.text(40f));
+
         editRecipePanel.add(editRecipeField);
 
         int result = JOptionPane.showOptionDialog(
