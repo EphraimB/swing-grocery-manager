@@ -3,8 +3,17 @@ package view;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+/**
+ *
+ * MealManagement.java
+ *
+ * Author: Ephraim Becker
+ *
+ * Buttons to manage the meals
+ */
 public class MealManagement extends JPanel {
 
+    // Class fields
     IconButton addMealButton, removeMealButton, editMealButton;
 
     public MealManagement() {
@@ -13,12 +22,13 @@ public class MealManagement extends JPanel {
 
         add(addMealButton);
 
-        // Add a button for updating a meal
+        // Add a button for updating a meal with it disabled initially
         editMealButton = new IconButton("../img/edit.png");
+
         editMealButton.setEnabled(false);
         add(editMealButton);
 
-        // Add a button for removing a meal
+        // Add a button for removing a meal with it disabled initially
         removeMealButton = new IconButton("../img/remove.png");
         removeMealButton.setEnabled(false);
         add(removeMealButton);
