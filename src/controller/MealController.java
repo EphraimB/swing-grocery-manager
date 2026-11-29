@@ -5,7 +5,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import model.Meals;
 import model.MealsListModel;
 import view.MealManagement;
@@ -19,7 +18,11 @@ public class MealController {
 
     private final String btnString2 = "fuggedaboudit";
 
-    public MealController(MealManagement mealManagement, MealsListModel mealsListModel, MealsPanel mealsPanel) {
+    public MealController(
+            MealManagement mealManagement,
+            MealsListModel mealsListModel,
+            MealsPanel mealsPanel
+    ) {
         mealManagement.getAddMealButton().addActionListener(e -> {
             addMeal(mealsListModel, mealsPanel);
         });
@@ -64,8 +67,10 @@ public class MealController {
         );
 
         if (result == 0) {
-            String meal = addMealField.getText();
-            mealsListModel.addMeal(new Meals(mealsListModel.getSize(), meal));
+            String mealText = addMealField.getText();
+            Meals meal = new Meals(mealsListModel.getSize(), mealText);
+
+            mealsListModel.addMeal(meal);
         }
     }
 

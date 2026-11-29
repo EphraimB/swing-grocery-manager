@@ -25,20 +25,13 @@ public class MealPlan {
     /**
      * Constructor
      *
-     * @param id The meal plan id
-     * @param meal The meal name
+     * @param mealId The meal id
      */
-    public MealPlan(int id, int recipeId, int mealId) {
-        this.id = id;
-        this.recipeId = recipeId;
+    public MealPlan(int mealId) {
         this.mealId = mealId;
-
-        // Sets recipes field to a new EnumMap with the days of the week
         this.recipes = new EnumMap<>(DayOfWeek.class);
 
-        // Loops through the days of the week
         for (DayOfWeek day : DayOfWeek.values()) {
-            // Adds an ArrayList to each day of the week
             this.recipes.put(day, new ArrayList<>());
         }
     }

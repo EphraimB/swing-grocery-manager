@@ -24,7 +24,6 @@ import utils.AppFonts;
  */
 public class Stepper extends JTabbedPane {
 
-    private AssignRecipesSplitPane assignRecipesSplitPane;
     private final DaysSelectionPanel daysSelectionPanel;
 
     public Stepper() {

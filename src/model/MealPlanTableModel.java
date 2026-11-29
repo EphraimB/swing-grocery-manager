@@ -139,10 +139,14 @@ public class MealPlanTableModel extends AbstractTableModel {
         };
     }
 
-    public MealPlan getMealPlanById(int id) {
+    public MealPlan getMealPlanByMealId(int id) {
+        System.out.println("Test");
+
         // Search your meal plan list
         for (MealPlan mealPlan : mealPlans) {
-            if (mealPlan.getId() == id) {
+            System.out.println("Available meal ID: " + mealPlan.getMealId());
+
+            if (mealPlan.getMealId() == id) {
                 return mealPlan;
             }
         }

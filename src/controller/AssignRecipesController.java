@@ -2,7 +2,6 @@ package controller;
 
 import java.time.DayOfWeek;
 import java.util.List;
-
 import model.MealPlan;
 import model.MealPlanTableModel;
 import model.Recipe;
@@ -19,7 +18,7 @@ public class AssignRecipesController {
             RecipeListModel recipeListModel
     ) {
 
-        minimumRequirementsForButtonEnabled(assignRecipesSplitPane, daysSelectionPanel);
+        minimumRequirementsForButtonEnabled(assignRecipesSplitPane, daysSelectionPanel, mealPlanTableModel);
 
         daysSelectionPanel.getAddToMealPlanButton().addActionListener(e -> {
             addToMealPlan(mealPlanTableModel, assignRecipesSplitPane, daysSelectionPanel, recipeListModel);
@@ -39,7 +38,7 @@ public class AssignRecipesController {
                 .setEnabled(hasRecipe && hasMeal && hasDay);
     }
 
-    private void minimumRequirementsForButtonEnabled(AssignRecipesSplitPane assignRecipesSplitPane, DaysSelectionPanel daysSelectionPanel) {
+    private void minimumRequirementsForButtonEnabled(AssignRecipesSplitPane assignRecipesSplitPane, DaysSelectionPanel daysSelectionPanel, MealPlanTableModel mealPlanTableModel) {
         assignRecipesSplitPane.getRecipesList().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
@@ -92,7 +91,16 @@ public class AssignRecipesController {
         List<DayOfWeek> selectedDays = daysSelectionPanel.getSelectedDays();
 
         Recipe recipe = recipeListModel.getRecipeById(selectedRecipeId);
-        MealPlan mealPlan = mealPlanTableModel.getMealPlanById(selectedMealId);
+        System.out.println("Selected meal ID: " + selectedMealId);
+
+        MealPlan mealPlan = mealPlanTableModel.getMealPlanByMealId(selectedMealId);
+
+        if (mealPlan == null) {
+            MealPlan newMealPlan = new MealPlan(selectedMealId);
+            mealPlanTableModel.addToMealPlan(newMealPlan);
+
+            mealPlan = newMealPlan;
+        }
 
         for (DayOfWeek selectedDay : selectedDays) {
             mealPlan.setRecipe(selectedDay, recipe);
