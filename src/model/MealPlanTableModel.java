@@ -60,7 +60,7 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 0 ->
                 mealPlanModel.getId();
             case 1 ->
-                mealPlanModel.getMealId();
+                mealPlanModel.getMeal().getId();
             case 2 ->
                 mealPlanModel.getRecipeId();
             case 3 ->
@@ -90,7 +90,7 @@ public class MealPlanTableModel extends AbstractTableModel {
         // Sets the values of the columns accordingly to the column value
         switch (col) {
             case 1 ->
-                mealPlanModel.setMealId((int) value);
+                mealPlanModel.setMeal((Meals) value);
             case 2 ->
                 mealPlanModel.setRecipeId((int) value);
             case 3 ->
@@ -119,7 +119,7 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 0 ->
                 Integer.class;
             case 1 ->
-                String.class;
+                Integer.class;
             case 2 ->
                 List.class;
             case 3 ->
@@ -144,9 +144,9 @@ public class MealPlanTableModel extends AbstractTableModel {
 
         // Search your meal plan list
         for (MealPlan mealPlan : mealPlans) {
-            System.out.println("Available meal ID: " + mealPlan.getMealId());
+            System.out.println("Available meal ID: " + mealPlan.getMeal().getId());
 
-            if (mealPlan.getMealId() == id) {
+            if (mealPlan.getMeal().getId() == id) {
                 return mealPlan;
             }
         }

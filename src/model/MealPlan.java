@@ -19,16 +19,16 @@ public class MealPlan {
     // Class fields
     private int id = 1;
     private int recipeId;
-    private int mealId;
+    private Meals meal;
     private final Map<DayOfWeek, List<Recipe>> recipes;
 
     /**
      * Constructor
      *
-     * @param mealId The meal id
+     * @param meal The meal
      */
-    public MealPlan(int mealId) {
-        this.mealId = mealId;
+    public MealPlan(Meals meal) {
+        this.meal = meal;
         this.recipes = new EnumMap<>(DayOfWeek.class);
 
         for (DayOfWeek day : DayOfWeek.values()) {
@@ -45,8 +45,8 @@ public class MealPlan {
         return recipeId;
     }
 
-    public int getMealId() {
-        return mealId;
+    public Meals getMeal() {
+        return meal;
     }
 
     public List<Recipe> getRecipes(DayOfWeek day) {
@@ -62,8 +62,8 @@ public class MealPlan {
         this.recipeId = recipeId;
     }
 
-    public void setMealId(int mealId) {
-        this.mealId = mealId;
+    public void setMeal(Meals meal) {
+        this.meal = meal;
     }
 
     public void setRecipe(DayOfWeek day, Recipe recipe) {

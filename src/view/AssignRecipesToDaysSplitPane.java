@@ -1,8 +1,7 @@
 package view;
 
-import javax.swing.JSplitPane;
-
 import controller.AssignRecipesController;
+import javax.swing.JSplitPane;
 import model.MealPlanTableModel;
 import model.MealsListModel;
 import model.RecipeListModel;
@@ -27,7 +26,8 @@ public class AssignRecipesToDaysSplitPane extends JSplitPane {
                         assignRecipesSplitPane,
                         daysSelectionPanel,
                         mealPlanTableModel,
-                        recipeListModel
+                        recipeListModel,
+                        mealsListModel
                 );
     }
 }

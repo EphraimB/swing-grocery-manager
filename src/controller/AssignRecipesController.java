@@ -4,6 +4,8 @@ import java.time.DayOfWeek;
 import java.util.List;
 import model.MealPlan;
 import model.MealPlanTableModel;
+import model.Meals;
+import model.MealsListModel;
 import model.Recipe;
 import model.RecipeListModel;
 import view.AssignRecipesSplitPane;
@@ -15,13 +17,14 @@ public class AssignRecipesController {
             AssignRecipesSplitPane assignRecipesSplitPane,
             DaysSelectionPanel daysSelectionPanel,
             MealPlanTableModel mealPlanTableModel,
-            RecipeListModel recipeListModel
+            RecipeListModel recipeListModel,
+            MealsListModel mealsListModel
     ) {
 
         minimumRequirementsForButtonEnabled(assignRecipesSplitPane, daysSelectionPanel);
 
         daysSelectionPanel.getAddToMealPlanButton().addActionListener(e -> {
-            addToMealPlan(mealPlanTableModel, assignRecipesSplitPane, daysSelectionPanel, recipeListModel);
+            addToMealPlan(mealPlanTableModel, assignRecipesSplitPane, daysSelectionPanel, recipeListModel, mealsListModel);
         });
 
     }
@@ -84,10 +87,14 @@ public class AssignRecipesController {
             MealPlanTableModel mealPlanTableModel,
             AssignRecipesSplitPane assignRecipesSplitPane,
             DaysSelectionPanel daysSelectionPanel,
-            RecipeListModel recipeListModel
+            RecipeListModel recipeListModel,
+            MealsListModel mealsListModel
     ) {
         int selectedRecipeId = assignRecipesSplitPane.getSelectedRecipeId();
         int selectedMealId = assignRecipesSplitPane.getSelectedMealId();
+
+        Meals selectedMeal = mealsListModel.getElementAt(selectedMealId);
+
         List<DayOfWeek> selectedDays = daysSelectionPanel.getSelectedDays();
 
         Recipe recipe = recipeListModel.getRecipeById(selectedRecipeId);
@@ -96,7 +103,7 @@ public class AssignRecipesController {
         MealPlan mealPlan = mealPlanTableModel.getMealPlanByMealId(selectedMealId);
 
         if (mealPlan == null) {
-            MealPlan newMealPlan = new MealPlan(selectedMealId);
+            MealPlan newMealPlan = new MealPlan(selectedMeal);
             mealPlanTableModel.addToMealPlan(newMealPlan);
 
             mealPlan = newMealPlan;
