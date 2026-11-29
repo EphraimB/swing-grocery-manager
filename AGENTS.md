@@ -40,3 +40,6 @@ I used ChatGPT to figure out how to perfect the split views
 
 I needed help on getting the complicated meal plan to work so ChatGPT helped me again:
 <https://chatgpt.com/share/6b0c660a-5afc-83e9-8e3e-1ae97dec1429>
+
+I used ChatGPT for additional help on adding a meal plan:
+<https://chatgpt.com/share/6b0c7b19-a5c0-83ea-bf9d-fd3f68956a5a>
