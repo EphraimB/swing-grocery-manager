@@ -17,7 +17,7 @@ public class IngredientsTableModel extends AbstractTableModel {
     // Initialize id to 1
     private int id = 1;
 
-    // Class fields
+    // Initialize the column names for the table
     private final String[] columnNames = {
         "id", "Recipe id", "Ingredients", "Quantity", "Units"
     };
