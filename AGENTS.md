@@ -43,3 +43,6 @@ I needed help on getting the complicated meal plan to work so ChatGPT helped me 
 
 I used ChatGPT for additional help on adding a meal plan:
 <https://chatgpt.com/share/6b0c7b19-a5c0-83ea-bf9d-fd3f68956a5a>
+
+ChatGPT helped me with getting the JTable to take the full width:
+<https://chatgpt.com/share/6b0c7e8e-418c-83ea-b400-ed2a9203f834>
