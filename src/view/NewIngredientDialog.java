@@ -21,6 +21,7 @@ import model.Unit;
  */
 public class NewIngredientDialog extends JPanel {
 
+    // Class fields
     private final JTextField ingredientField;
     private final JSpinner quantitySpinner;
     private final JComboBox<Unit> unitComboBox;
@@ -28,6 +29,11 @@ public class NewIngredientDialog extends JPanel {
     private final String btnString1 = "Add Ingredient";
     private final String btnString2 = "fuggedaboudit";
 
+    /**
+     * Creates the dialog for adding an ingredient
+     *
+     * @param ingredientsPanel The ingredients panel
+     */
     public NewIngredientDialog(IngredientsPanel ingredientsPanel) {
         // Makes the JPanel into a grid layout of 3 rows and 2 columns
         super(new GridLayout(3, 2));
