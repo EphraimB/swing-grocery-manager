@@ -48,7 +48,11 @@ public class Stepper extends JTabbedPane {
         // Initialize the assign recipes master split pane
         AssignRecipesToDaysSplitPane assignRecipesToDaysSplitPane = new AssignRecipesToDaysSplitPane(recipeListModel, mealsListModel, mealPlanTableModel, daysSelectionPanel);
 
+        // Initialize the Meal Plan panel
         MealPlanPanel mealPlanPanel = new MealPlanPanel(mealPlanTableModel);
+
+        // Initialize the Shopping List panel
+        ShoppingListPanel shoppingListPanel = new ShoppingListPanel();
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));
@@ -67,6 +71,8 @@ public class Stepper extends JTabbedPane {
 
         // Adds a Meal Plan tab with a JTable
         addTab("Meal Plan", mealPlanPanel);
+
+        addTab("Shopping List", shoppingListPanel);
     }
 
     /**
