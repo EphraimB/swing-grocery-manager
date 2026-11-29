@@ -13,6 +13,7 @@ import javax.swing.JPanel;
  */
 public class IngredientsManagement extends JPanel {
 
+    // Class fields
     IconButton addIngredientsButton, removeIngredientsButton;
 
     public IngredientsManagement() {

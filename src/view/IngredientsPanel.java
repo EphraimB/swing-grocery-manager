@@ -24,25 +24,34 @@ import utils.AppFonts;
  */
 public class IngredientsPanel extends JPanel {
 
+    // Class fields
     private final CardLayout cardLayout = new CardLayout();
     private final JTable ingredientsTable;
     private final JPanel contentPanel;
 
     public IngredientsPanel(JList<Recipe> recipeList) {
+        // Set to a border layout
         setLayout(new BorderLayout());
 
+        // Adds a new card layout
         contentPanel = new JPanel(cardLayout);
 
+        // Adds a new JPanel for the content
         JPanel ingredientsContent = new JPanel(new BorderLayout());
 
         // Add a panel for the +/- buttons
         IngredientsManagement ingredientsManagement = new IngredientsManagement();
 
+        // Initialize the ingredients with an empty ArrayList
         List<Ingredients> ingredients = new ArrayList<>();
 
+        // Initialize the table model
         IngredientsTableModel ingredientsTableModel = new IngredientsTableModel(ingredients);
 
+        // Create the JTable with the initialized table model
         ingredientsTable = new JTable(ingredientsTableModel);
+
+        // Sets the font to my handwriting
         ingredientsTable.setFont(AppFonts.text(30f));
 
         // Hide the ID and Recipe ID column (model column 0 and 1)
@@ -52,15 +61,16 @@ public class IngredientsPanel extends JPanel {
             );
         }
 
+        // Adds the table to the ScrollPane and then the content
         ingredientsContent.add(
                 new JScrollPane(ingredientsTable),
                 BorderLayout.CENTER
         );
 
-        contentPanel.add(ingredientsManagement, "ingredients");
-
+        // Adds the buttons to the content
         ingredientsContent.add(ingredientsManagement, BorderLayout.NORTH);
 
+        // Initializes the controller
         IngredientsController ingredientsController = new IngredientsController(
                 ingredientsManagement,
                 ingredientsTableModel,
@@ -68,11 +78,14 @@ public class IngredientsPanel extends JPanel {
                 recipeList
         );
 
+        // Adds the placeholder and content to the content panel
         contentPanel.add(new IngredientsPlaceholder(), "placeholder");
         contentPanel.add(ingredientsContent, "ingredients");
 
+        // Adds the content panel to the layout
         add(contentPanel, BorderLayout.CENTER);
 
+        // Initially show the placeholder
         cardLayout.show(contentPanel, "placeholder");
     }
 
