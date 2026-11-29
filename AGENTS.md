@@ -37,3 +37,6 @@ I wasn't sure how I was supposed to get the class of `Map<DayOfWeek, List<Recipe
 
 I used ChatGPT to figure out how to perfect the split views
 <https://chatgpt.com/share/6b0c40cf-0f4c-83ea-bfd9-ea2b45cac8bf>
+
+I needed help on getting the complicated meal plan to work so ChatGPT helped me again:
+<https://chatgpt.com/share/6b0c660a-5afc-83e9-8e3e-1ae97dec1429>
