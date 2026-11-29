@@ -34,3 +34,6 @@ I decided to have fun and have my hand traced drawing in the placeholder but nee
 
 I wasn't sure how I was supposed to get the class of `Map<DayOfWeek, List<Recipe>>` so ChatGPT helped me:
 <https://chatgpt.com/share/6b0c2690-9c74-83e9-9401-244f76b423f5>
+
+I used ChatGPT to figure out how to perfect the split views
+<https://chatgpt.com/share/6b0c40cf-0f4c-83ea-bfd9-ea2b45cac8bf>
