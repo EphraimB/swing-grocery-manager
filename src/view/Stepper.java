@@ -1,6 +1,5 @@
 package view;
 
-import controller.AssignRecipesController;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
@@ -25,6 +24,9 @@ import utils.AppFonts;
  */
 public class Stepper extends JTabbedPane {
 
+    private AssignRecipesSplitPane assignRecipesSplitPane;
+    private final DaysSelectionPanel daysSelectionPanel;
+
     public Stepper() {
         // Initialize the recipe list model
         RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
@@ -35,14 +37,17 @@ public class Stepper extends JTabbedPane {
         // Initialize the meal plan table model
         MealPlanTableModel mealPlanTableModel = new MealPlanTableModel(new ArrayList<>());
 
-        // Initialize the panels
+        // Initialize the split pane
         SplitPane splitPane = new SplitPane(this, recipeListModel);
-        MealsPanel mealsPanel = new MealsPanel(mealsListModel);
-        AssignRecipesSplitPane assignRecipesSplitPane = new AssignRecipesSplitPane(recipeListModel, mealsListModel);
-        AssignRecipesToDaysSplitPane assignRecipesToDaysSplitPane = new AssignRecipesToDaysSplitPane(assignRecipesSplitPane);
 
-        // Initialize the Assign Recipes Controller
-        AssignRecipesController assignRecipesController = new AssignRecipesController(assignRecipesToDaysSplitPane.getAddToMealPlanButton(), mealPlanTableModel);
+        // Initialize the meals panel
+        MealsPanel mealsPanel = new MealsPanel(mealsListModel);
+
+        // Initialize the days selection panel
+        daysSelectionPanel = new DaysSelectionPanel();
+
+        // Initialize the assign recipes master split pane
+        AssignRecipesToDaysSplitPane assignRecipesToDaysSplitPane = new AssignRecipesToDaysSplitPane(recipeListModel, mealsListModel, mealPlanTableModel, daysSelectionPanel);
 
         // Apply my handwriting
         setFont(AppFonts.text(40f));

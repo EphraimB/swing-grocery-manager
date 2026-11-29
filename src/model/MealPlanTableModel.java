@@ -52,6 +52,7 @@ public class MealPlanTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int row, int col) {
+        // Gets the row of the meal plan
         MealPlan mealPlanModel = mealPlans.get(row);
 
         // Returns the correct column accordingly
@@ -59,20 +60,22 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 0 ->
                 mealPlanModel.getId();
             case 1 ->
-                mealPlanModel.getMeal();
+                mealPlanModel.getMealId();
             case 2 ->
-                mealPlanModel.getRecipes(DayOfWeek.SUNDAY);
+                mealPlanModel.getRecipeId();
             case 3 ->
-                mealPlanModel.getRecipes(DayOfWeek.MONDAY);
+                mealPlanModel.getRecipes(DayOfWeek.SUNDAY);
             case 4 ->
-                mealPlanModel.getRecipes(DayOfWeek.TUESDAY);
+                mealPlanModel.getRecipes(DayOfWeek.MONDAY);
             case 5 ->
-                mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY);
+                mealPlanModel.getRecipes(DayOfWeek.TUESDAY);
             case 6 ->
-                mealPlanModel.getRecipes(DayOfWeek.THURSDAY);
+                mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY);
             case 7 ->
-                mealPlanModel.getRecipes(DayOfWeek.FRIDAY);
+                mealPlanModel.getRecipes(DayOfWeek.THURSDAY);
             case 8 ->
+                mealPlanModel.getRecipes(DayOfWeek.FRIDAY);
+            case 9 ->
                 mealPlanModel.getRecipes(DayOfWeek.SATURDAY);
             default ->
                 null;
@@ -81,25 +84,28 @@ public class MealPlanTableModel extends AbstractTableModel {
 
     @Override
     public void setValueAt(Object value, int row, int col) {
+        // Gets the row of the meal plan
         MealPlan mealPlanModel = mealPlans.get(row);
 
         // Sets the values of the columns accordingly to the column value
         switch (col) {
             case 1 ->
-                mealPlanModel.setMeal(value.toString());
+                mealPlanModel.setMealId((int) value);
             case 2 ->
-                mealPlanModel.setRecipe(DayOfWeek.SUNDAY, (Recipe) value);
+                mealPlanModel.setRecipeId((int) value);
             case 3 ->
-                mealPlanModel.setRecipe(DayOfWeek.MONDAY, (Recipe) value);
+                mealPlanModel.setRecipe(DayOfWeek.SUNDAY, (Recipe) value);
             case 4 ->
-                mealPlanModel.setRecipe(DayOfWeek.TUESDAY, (Recipe) value);
+                mealPlanModel.setRecipe(DayOfWeek.MONDAY, (Recipe) value);
             case 5 ->
-                mealPlanModel.setRecipe(DayOfWeek.WEDNESDAY, (Recipe) value);
+                mealPlanModel.setRecipe(DayOfWeek.TUESDAY, (Recipe) value);
             case 6 ->
-                mealPlanModel.setRecipe(DayOfWeek.THURSDAY, (Recipe) value);
+                mealPlanModel.setRecipe(DayOfWeek.WEDNESDAY, (Recipe) value);
             case 7 ->
-                mealPlanModel.setRecipe(DayOfWeek.FRIDAY, (Recipe) value);
+                mealPlanModel.setRecipe(DayOfWeek.THURSDAY, (Recipe) value);
             case 8 ->
+                mealPlanModel.setRecipe(DayOfWeek.FRIDAY, (Recipe) value);
+            case 9 ->
                 mealPlanModel.setRecipe(DayOfWeek.SATURDAY, (Recipe) value);
         }
 
@@ -133,6 +139,17 @@ public class MealPlanTableModel extends AbstractTableModel {
         };
     }
 
+    public MealPlan getMealPlanById(int id) {
+        // Search your meal plan list
+        for (MealPlan mealPlan : mealPlans) {
+            if (mealPlan.getId() == id) {
+                return mealPlan;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Adds a meal plan to the model
      *
@@ -143,7 +160,7 @@ public class MealPlanTableModel extends AbstractTableModel {
         mealPlan.setId(id++);
 
         // Adds the meal plan to the mealPlan ArrayList
-        mealPlan.add(mealPlan);
+        mealPlans.add(mealPlan);
     }
 
     /**

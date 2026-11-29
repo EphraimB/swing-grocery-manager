@@ -35,6 +35,17 @@ public class RecipeListModel extends DefaultListModel<Recipe> {
         }
     }
 
+    public Recipe getRecipeById(int id) {
+        // Search your recipes list
+        for (Recipe recipe : recipes) {
+            if (recipe.getId() == id) {
+                return recipe;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Adds a recipe to the list of recipes
      *

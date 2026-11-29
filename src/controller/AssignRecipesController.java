@@ -1,19 +1,103 @@
 package controller;
 
-import javax.swing.JButton;
+import java.time.DayOfWeek;
+import java.util.List;
 
+import model.MealPlan;
 import model.MealPlanTableModel;
+import model.Recipe;
+import model.RecipeListModel;
+import view.AssignRecipesSplitPane;
+import view.DaysSelectionPanel;
 
 public class AssignRecipesController {
 
-    public AssignRecipesController(JButton addToMealPlanButton, MealPlanTableModel mealPlanTableModel) {
-        addToMealPlanButton.addActionListener(e -> {
-            addToMealPlan(mealPlanTableModel);
+    public AssignRecipesController(
+            AssignRecipesSplitPane assignRecipesSplitPane,
+            DaysSelectionPanel daysSelectionPanel,
+            MealPlanTableModel mealPlanTableModel,
+            RecipeListModel recipeListModel
+    ) {
+
+        minimumRequirementsForButtonEnabled(assignRecipesSplitPane, daysSelectionPanel);
+
+        daysSelectionPanel.getAddToMealPlanButton().addActionListener(e -> {
+            addToMealPlan(mealPlanTableModel, assignRecipesSplitPane, daysSelectionPanel, recipeListModel);
         });
 
     }
 
-    public void addToMealPlan(MealPlanTableModel mealPlanTableModel) {
-        mealPlanTableModel.get
+    private void updateAddButtonState(
+            AssignRecipesSplitPane assignRecipesSplitPane,
+            DaysSelectionPanel daysSelectionPanel
+    ) {
+        boolean hasRecipe = assignRecipesSplitPane.getSelectedRecipeId() != -1;
+        boolean hasMeal = assignRecipesSplitPane.getSelectedMealId() != -1;
+        boolean hasDay = !daysSelectionPanel.getSelectedDays().isEmpty();
+
+        daysSelectionPanel.getAddToMealPlanButton()
+                .setEnabled(hasRecipe && hasMeal && hasDay);
+    }
+
+    private void minimumRequirementsForButtonEnabled(AssignRecipesSplitPane assignRecipesSplitPane, DaysSelectionPanel daysSelectionPanel) {
+        assignRecipesSplitPane.getRecipesList().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+            }
+        });
+
+        assignRecipesSplitPane.getMealsList().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+            }
+        });
+
+        daysSelectionPanel.getSundayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+
+        daysSelectionPanel.getMondayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+
+        daysSelectionPanel.getTuesdayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+
+        daysSelectionPanel.getWednesdayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+
+        daysSelectionPanel.getThursdayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+
+        daysSelectionPanel.getFridayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+
+        daysSelectionPanel.getSaturdayCheckBox().addItemListener(e -> {
+            updateAddButtonState(assignRecipesSplitPane, daysSelectionPanel);
+        });
+    }
+
+    public void addToMealPlan(
+            MealPlanTableModel mealPlanTableModel,
+            AssignRecipesSplitPane assignRecipesSplitPane,
+            DaysSelectionPanel daysSelectionPanel,
+            RecipeListModel recipeListModel
+    ) {
+        int selectedRecipeId = assignRecipesSplitPane.getSelectedRecipeId();
+        int selectedMealId = assignRecipesSplitPane.getSelectedMealId();
+        List<DayOfWeek> selectedDays = daysSelectionPanel.getSelectedDays();
+
+        Recipe recipe = recipeListModel.getRecipeById(selectedRecipeId);
+        MealPlan mealPlan = mealPlanTableModel.getMealPlanById(selectedMealId);
+
+        for (DayOfWeek selectedDay : selectedDays) {
+            mealPlan.setRecipe(selectedDay, recipe);
+        }
+
+        mealPlanTableModel.fireTableDataChanged();
     }
 }

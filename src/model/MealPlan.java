@@ -17,8 +17,9 @@ import java.util.Map;
 public class MealPlan {
 
     // Class fields
-    private int id;
-    private String meal;
+    private int id = 1;
+    private int recipeId;
+    private int mealId;
     private final Map<DayOfWeek, List<Recipe>> recipes;
 
     /**
@@ -27,9 +28,10 @@ public class MealPlan {
      * @param id The meal plan id
      * @param meal The meal name
      */
-    public MealPlan(int id, String meal) {
+    public MealPlan(int id, int recipeId, int mealId) {
         this.id = id;
-        this.meal = meal;
+        this.recipeId = recipeId;
+        this.mealId = mealId;
 
         // Sets recipes field to a new EnumMap with the days of the week
         this.recipes = new EnumMap<>(DayOfWeek.class);
@@ -46,8 +48,12 @@ public class MealPlan {
         return id;
     }
 
-    public String getMeal() {
-        return meal;
+    public int getRecipeId() {
+        return recipeId;
+    }
+
+    public int getMealId() {
+        return mealId;
     }
 
     public List<Recipe> getRecipes(DayOfWeek day) {
@@ -59,8 +65,12 @@ public class MealPlan {
         this.id = id;
     }
 
-    public void setMeal(String meal) {
-        this.meal = meal;
+    public void setRecipeId(int recipeId) {
+        this.recipeId = recipeId;
+    }
+
+    public void setMealId(int mealId) {
+        this.mealId = mealId;
     }
 
     public void setRecipe(DayOfWeek day, Recipe recipe) {

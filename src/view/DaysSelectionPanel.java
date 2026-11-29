@@ -1,6 +1,9 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.time.DayOfWeek;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -45,6 +48,13 @@ public class DaysSelectionPanel extends JPanel {
         saturday = new JCheckBox("Saturday");
         saturday.setFont(AppFonts.text(40f));
 
+        // sunday.addItemListener(e -> updateAddButtonState());
+        // monday.addItemListener(e -> updateAddButtonState());
+        // tuesday.addItemListener(e -> updateAddButtonState());
+        // wednesday.addItemListener(e -> updateAddButtonState());
+        // thursday.addItemListener(e -> updateAddButtonState());
+        // friday.addItemListener(e -> updateAddButtonState());
+        // saturday.addItemListener(e -> updateAddButtonState());
         checkboxPanel.add(sunday);
         checkboxPanel.add(monday);
         checkboxPanel.add(tuesday);
@@ -60,7 +70,75 @@ public class DaysSelectionPanel extends JPanel {
         add(addToMealPlanButton, BorderLayout.SOUTH);
     }
 
+    public List<DayOfWeek> getSelectedDays() {
+        ArrayList<DayOfWeek> selectedDaysOfWeek = new ArrayList<>();
+
+        if (sunday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.SUNDAY);
+        }
+
+        if (monday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.MONDAY);
+        }
+
+        if (tuesday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.TUESDAY);
+        }
+
+        if (wednesday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.WEDNESDAY);
+        }
+
+        if (thursday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.THURSDAY);
+        }
+
+        if (friday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.FRIDAY);
+        }
+
+        if (saturday.isSelected()) {
+            selectedDaysOfWeek.add(DayOfWeek.SATURDAY);
+        }
+
+        return selectedDaysOfWeek;
+    }
+
     public JButton getAddToMealPlanButton() {
         return addToMealPlanButton;
+    }
+
+    public void updateAddButtonState() {
+        boolean hasSelectedDay = !getSelectedDays().isEmpty();
+
+        addToMealPlanButton.setEnabled(hasSelectedDay);
+    }
+
+    public JCheckBox getSundayCheckBox() {
+        return sunday;
+    }
+
+    public JCheckBox getMondayCheckBox() {
+        return monday;
+    }
+
+    public JCheckBox getTuesdayCheckBox() {
+        return tuesday;
+    }
+
+    public JCheckBox getWednesdayCheckBox() {
+        return wednesday;
+    }
+
+    public JCheckBox getThursdayCheckBox() {
+        return thursday;
+    }
+
+    public JCheckBox getFridayCheckBox() {
+        return friday;
+    }
+
+    public JCheckBox getSaturdayCheckBox() {
+        return saturday;
     }
 }
