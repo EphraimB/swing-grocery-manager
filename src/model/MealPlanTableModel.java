@@ -19,7 +19,7 @@ public class MealPlanTableModel extends AbstractTableModel {
 
     // Initialize the column names for the table
     private final String[] columnNames = {
-        "id", "Meal", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+        "id", "Meal ID", "Recipe ID", "Meal", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
     };
 
     // Initialize the meal plans ArrayList
@@ -64,55 +64,54 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 2 ->
                 mealPlanModel.getRecipeId();
             case 3 ->
-                mealPlanModel.getRecipes(DayOfWeek.SUNDAY);
+                mealPlanModel.getMeal().getName();
             case 4 ->
-                mealPlanModel.getRecipes(DayOfWeek.MONDAY);
+                mealPlanModel.getRecipes(DayOfWeek.SUNDAY);
             case 5 ->
-                mealPlanModel.getRecipes(DayOfWeek.TUESDAY);
+                mealPlanModel.getRecipes(DayOfWeek.MONDAY);
             case 6 ->
-                mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY);
+                mealPlanModel.getRecipes(DayOfWeek.TUESDAY);
             case 7 ->
-                mealPlanModel.getRecipes(DayOfWeek.THURSDAY);
+                mealPlanModel.getRecipes(DayOfWeek.WEDNESDAY);
             case 8 ->
-                mealPlanModel.getRecipes(DayOfWeek.FRIDAY);
+                mealPlanModel.getRecipes(DayOfWeek.THURSDAY);
             case 9 ->
+                mealPlanModel.getRecipes(DayOfWeek.FRIDAY);
+            case 10 ->
                 mealPlanModel.getRecipes(DayOfWeek.SATURDAY);
             default ->
                 null;
         };
     }
 
-    @Override
-    public void setValueAt(Object value, int row, int col) {
-        // Gets the row of the meal plan
-        MealPlan mealPlanModel = mealPlans.get(row);
-
-        // Sets the values of the columns accordingly to the column value
-        switch (col) {
-            case 1 ->
-                mealPlanModel.setMeal((Meals) value);
-            case 2 ->
-                mealPlanModel.setRecipeId((int) value);
-            case 3 ->
-                mealPlanModel.setRecipe(DayOfWeek.SUNDAY, (Recipe) value);
-            case 4 ->
-                mealPlanModel.setRecipe(DayOfWeek.MONDAY, (Recipe) value);
-            case 5 ->
-                mealPlanModel.setRecipe(DayOfWeek.TUESDAY, (Recipe) value);
-            case 6 ->
-                mealPlanModel.setRecipe(DayOfWeek.WEDNESDAY, (Recipe) value);
-            case 7 ->
-                mealPlanModel.setRecipe(DayOfWeek.THURSDAY, (Recipe) value);
-            case 8 ->
-                mealPlanModel.setRecipe(DayOfWeek.FRIDAY, (Recipe) value);
-            case 9 ->
-                mealPlanModel.setRecipe(DayOfWeek.SATURDAY, (Recipe) value);
-        }
-
-        // Updates the table cells
-        fireTableCellUpdated(row, col);
-    }
-
+    // @Override
+    // public void setValueAt(Object value, int row, int col) {
+    //     // Gets the row of the meal plan
+    //     MealPlan mealPlanModel = mealPlans.get(row);
+    //     // Sets the values of the columns accordingly to the column value
+    //     switch (col) {
+    //         case 1 ->
+    //             mealPlanModel.setMeal((Meals) value);
+    //         case 2 ->
+    //             mealPlanModel.setMeal((int) value).setId(value);
+    //         case 3 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.SUNDAY, (Recipe) value);
+    //         case 4 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.MONDAY, (Recipe) value);
+    //         case 5 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.TUESDAY, (Recipe) value);
+    //         case 6 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.WEDNESDAY, (Recipe) value);
+    //         case 7 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.THURSDAY, (Recipe) value);
+    //         case 8 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.FRIDAY, (Recipe) value);
+    //         case 9 ->
+    //             mealPlanModel.setRecipe(DayOfWeek.SATURDAY, (Recipe) value);
+    //     }
+    //     // Updates the table cells
+    //     fireTableCellUpdated(row, col);
+    // }
     @Override
     public Class<?> getColumnClass(int column) {
         return switch (column) {
@@ -121,9 +120,9 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 1 ->
                 Integer.class;
             case 2 ->
-                List.class;
+                Integer.class;
             case 3 ->
-                List.class;
+                String.class;
             case 4 ->
                 List.class;
             case 5 ->
@@ -133,6 +132,10 @@ public class MealPlanTableModel extends AbstractTableModel {
             case 7 ->
                 List.class;
             case 8 ->
+                List.class;
+            case 9 ->
+                List.class;
+            case 10 ->
                 List.class;
             default ->
                 Object.class;

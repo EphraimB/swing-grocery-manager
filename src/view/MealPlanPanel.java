@@ -21,9 +21,16 @@ public class MealPlanPanel extends JPanel {
         setLayout(new BorderLayout());
 
         // Create the JTable with the initialized table model
-        JTable ingredientsTable = new JTable(mealPlanTableModel);
+        JTable mealPlanTable = new JTable(mealPlanTableModel);
+
+        // Hide the ID, Meal ID, and Recipe ID column (model column 0, 1, and 2)
+        for (int i = 2; i >= 0; i--) {
+            mealPlanTable.removeColumn(
+                    mealPlanTable.getColumnModel().getColumn(i)
+            );
+        }
 
         // Center for the full space
-        add(new JScrollPane(ingredientsTable), BorderLayout.CENTER);
+        add(new JScrollPane(mealPlanTable), BorderLayout.CENTER);
     }
 }
