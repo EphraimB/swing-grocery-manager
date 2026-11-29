@@ -7,6 +7,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import utils.AppFonts;
 
+/**
+ *
+ * IngredientsPlaceholder.java
+ *
+ * Author: Ephraim Becker
+ *
+ * The ingredients placeholder
+ */
 public class IngredientsPlaceholder extends JPanel {
 
     public IngredientsPlaceholder() {
@@ -28,7 +36,7 @@ public class IngredientsPlaceholder extends JPanel {
         // Horizontally centers it
         textLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // Adds the components
+        // Adds the components with space in between the 2
         add(Box.createVerticalGlue());
         add(handPhoto);
         add(Box.createVerticalStrut(15));
