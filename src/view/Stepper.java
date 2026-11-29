@@ -40,6 +40,13 @@ public class Stepper extends JTabbedPane {
         addTab("Meal Plan", new JPanel());
     }
 
+    /**
+     * Creates a custom recipe tab with a recipe count badge
+     *
+     * @param count The total recipe count
+     *
+     * @return The customized recipe tab
+     */
     private JPanel createRecipeTab(int count) {
         JPanel tab = new JPanel(new GridBagLayout());
         tab.setOpaque(false);

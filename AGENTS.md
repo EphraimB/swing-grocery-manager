@@ -28,3 +28,6 @@ I used ChatGPT to style the Meals JList in a grid format:
 
 I got help with using an EnumMap through ChatGPT:
 <https://chatgpt.com/share/6b0b5d31-c134-83ea-904b-be2a3b409218>
+
+I decided to have fun and have my hand traced drawing in the placeholder but needed ChatGPT for help:
+<https://chatgpt.com/share/6b0c035b-7a70-83e9-884b-8ea0a6ddb9a6>
