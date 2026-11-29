@@ -24,6 +24,7 @@ public class RecipePanel extends JPanel {
     JList<Recipe> recipeList;
 
     public RecipePanel(Stepper stepper) {
+        // Set to a border layout
         setLayout(new BorderLayout());
 
         // Add a panel for the add/edit/remove buttons

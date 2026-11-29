@@ -16,21 +16,25 @@ import utils.AppFonts;
  *
  * Author: Ephraim Becker
  *
- * The tabs
+ * The tabs to divide the content
  */
 public class Stepper extends JTabbedPane {
 
-    private String recipes = "Recipes";
+    // Initialize recipes
+    private final String recipes = "Recipes";
 
     public Stepper() {
         // Initialize the panels
         SplitPane splitPane = new SplitPane(this);
         MealsPanel mealsPanel = new MealsPanel();
 
+        // Apply my handwriting
         setFont(AppFonts.text(40f));
 
         // Adds a recipes tab with the master-detail split view displaying the recipes and its ingredients
         addTab(recipes, splitPane);
+
+        // Apply the customized tab
         setTabComponentAt(0, createRecipeTab(0));
 
         // Adds a meals tab with a list
@@ -48,40 +52,65 @@ public class Stepper extends JTabbedPane {
      * @return The customized recipe tab
      */
     private JPanel createRecipeTab(int count) {
+        // Add a JPanel with a Grid Bag Layout
         JPanel tab = new JPanel(new GridBagLayout());
+
+        // Turn on transparency
         tab.setOpaque(false);
 
+        // Initialize the title
         JLabel title = new JLabel("Recipes");
+
+        // Apply my handwriting
         title.setFont(AppFonts.text(30f));
+
+        // Center it vertically
         title.setVerticalAlignment(SwingConstants.CENTER);
 
+        // Add the badge count JLabel
         JLabel badge = new JLabel(String.valueOf(count));
+
+        // Set the colors
         badge.setForeground(Color.WHITE);
         badge.setBackground(Color.RED);
+
+        // Set opaque
         badge.setOpaque(true);
+
+        // Apply my handwriting
         badge.setFont(AppFonts.text(25f));
+
+        // Center it vertically
         badge.setVerticalAlignment(SwingConstants.CENTER);
+
+        // Creates an empty border
         badge.setBorder(BorderFactory.createEmptyBorder(2, 6, 2, 6));
 
+        // Add the title to the tab
         tab.add(title);
 
+        // Only add the badge if the recipe count is over 0
         if (count > 0) {
             tab.add(badge);
         }
 
+        // Sets the preferred size on the tab
         tab.setPreferredSize(new Dimension(
                 tab.getPreferredSize().width,
                 40
         ));
 
+        // Sets the minimum size on the tab
         tab.setMinimumSize(new Dimension(
                 tab.getPreferredSize().width,
                 40
         ));
 
+        // Returns the tab
         return tab;
     }
 
+    // Helper for updating the recipe badge count on the badge
     public void setRecipeBadge(int recipeCount) {
         setTabComponentAt(0, createRecipeTab(recipeCount));
     }
