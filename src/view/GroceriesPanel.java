@@ -8,6 +8,7 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 
 import controller.GroceriesController;
+import javax.swing.JScrollPane;
 import model.Groceries;
 import model.GroceriesTableModel;
 
@@ -35,6 +36,6 @@ public class GroceriesPanel extends JPanel {
 
         // Create the JTable with the initialized table model
         groceriesTable = new JTable(ingredientsTableModel);
-        add(groceriesTable, BorderLayout.CENTER);
+        add(new JScrollPane(groceriesTable), BorderLayout.CENTER);
     }
 }
