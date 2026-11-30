@@ -38,4 +38,9 @@ public class GroceriesPanel extends JPanel {
         groceriesTable = new JTable(ingredientsTableModel);
         add(new JScrollPane(groceriesTable), BorderLayout.CENTER);
     }
+
+    // Exposes the groceries JTable
+    public JTable getGroceriesTable() {
+        return groceriesTable;
+    }
 }
