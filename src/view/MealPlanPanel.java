@@ -33,10 +33,6 @@ public class MealPlanPanel extends JPanel {
             mealPlanTable.getColumnModel()
                     .getColumn(column)
                     .setCellRenderer(wrappedTextRenderer);
-
-            mealPlanTable.getColumnModel()
-                    .getColumn(column)
-                    .setPreferredWidth(200);
         }
 
         // Hide the ID, Meal ID, and Recipe ID column (model column 0, 1, and 2)
