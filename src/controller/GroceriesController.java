@@ -18,6 +18,18 @@ public class GroceriesController {
         groceriesManagement.getAddGroceriesButton().addActionListener(e -> {
             addGrocery(groceriesTableModel, groceriesPanel);
         });
+
+        groceriesPanel.getGroceriesTable().getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int selectedRow = groceriesPanel.getGroceriesTable().getSelectedRow();
+
+                if (selectedRow != -1) {
+                    groceriesManagement.getRemoveGroceriesButton().setEnabled(true);
+                } else {
+                    groceriesManagement.getRemoveGroceriesButton().setEnabled(false);
+                }
+            }
+        });
     }
 
     public void addGrocery(GroceriesTableModel groceriesTableModel, GroceriesPanel groceriesPanel) {
