@@ -45,6 +45,9 @@ public class NewIngredientDialog extends JPanel {
         quantitySpinner = new JSpinner(new SpinnerNumberModel(1.0, 0.0, 10000.0, 0.5));
         unitComboBox = new JComboBox<>(Unit.values());
 
+        System.out.println("Grocery count: " + groceriesList.size());
+        System.out.println("Groceries: " + groceriesList);
+
         // Adds them
         add(new JLabel("Ingredient:"));
         add(ingredientComboBox);

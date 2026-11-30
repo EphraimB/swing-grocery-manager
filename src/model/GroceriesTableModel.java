@@ -1,6 +1,5 @@
 package model;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
@@ -14,10 +13,10 @@ public class GroceriesTableModel extends AbstractTableModel {
         "Id", "Grocery", "Category", "Unit"
     };
 
-    private final List<Groceries> groceries = new ArrayList<>();
+    private List<Groceries> groceries;
 
     public GroceriesTableModel(List<Groceries> groceries) {
-        this.groceries.addAll(groceries);
+        this.groceries = groceries;
     }
 
     @Override
