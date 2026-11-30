@@ -6,6 +6,7 @@ import java.awt.CardLayout;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.DefaultCellEditor;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.JPanel;
@@ -62,6 +63,17 @@ public class IngredientsPanel extends JPanel {
         ingredientsTable.getColumnModel()
                 .getColumn(4)
                 .setCellEditor(new DefaultCellEditor(unitComboBox));
+
+        // Sets the ingredients combo box
+        DefaultComboBoxModel<Groceries> groceriesComboBoxModel
+                = new DefaultComboBoxModel<>(groceriesList.toArray(Groceries[]::new));
+
+        JComboBox<Groceries> groceriesComboBox = new JComboBox<>(groceriesComboBoxModel);
+
+        // Sets the unit combo box on the unit column
+        ingredientsTable.getColumnModel()
+                .getColumn(2)
+                .setCellEditor(new DefaultCellEditor(groceriesComboBox));
 
         // Sets the font to my handwriting
         ingredientsTable.setFont(AppFonts.text(30f));

@@ -13,7 +13,7 @@ public class GroceriesTableModel extends AbstractTableModel {
         "Id", "Grocery", "Category", "Unit"
     };
 
-    private List<Groceries> groceries;
+    private final List<Groceries> groceries;
 
     public GroceriesTableModel(List<Groceries> groceries) {
         this.groceries = groceries;

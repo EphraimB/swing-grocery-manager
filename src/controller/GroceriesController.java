@@ -1,7 +1,5 @@
 package controller;
 
-import java.util.List;
-
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
@@ -48,14 +46,14 @@ public class GroceriesController {
         int result = newGroceryDialog.showDialog(groceriesPanel);
 
         if (result == JOptionPane.OK_OPTION) {
-            groceriesTableModel.addGrocery(
-                    new Groceries(
-                            0,
-                            newGroceryDialog.getGrocery(),
-                            newGroceryDialog.getCategory(),
-                            newGroceryDialog.getUnit()
-                    )
+            Groceries grocery = new Groceries(
+                    0,
+                    newGroceryDialog.getGrocery(),
+                    newGroceryDialog.getCategory(),
+                    newGroceryDialog.getUnit()
             );
+
+            groceriesTableModel.addGrocery(grocery);
         }
     }
 
