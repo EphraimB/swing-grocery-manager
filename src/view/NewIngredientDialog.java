@@ -2,13 +2,14 @@ package view;
 
 import java.awt.Component;
 import java.awt.GridLayout;
+import java.util.List;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
-import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
+import model.Groceries;
 import model.Unit;
 
 /**
@@ -22,7 +23,7 @@ import model.Unit;
 public class NewIngredientDialog extends JPanel {
 
     // Initialize the components
-    private final JTextField ingredientField;
+    private final JComboBox<Groceries> ingredientComboBox;
     private final JSpinner quantitySpinner;
     private final JComboBox<Unit> unitComboBox;
 
@@ -35,18 +36,18 @@ public class NewIngredientDialog extends JPanel {
      *
      * @param ingredientsPanel The ingredients panel
      */
-    public NewIngredientDialog(IngredientsPanel ingredientsPanel) {
+    public NewIngredientDialog(IngredientsPanel ingredientsPanel, List<Groceries> groceriesList) {
         // Makes the JPanel into a grid layout of 3 rows and 2 columns
         super(new GridLayout(3, 2));
 
         // Initializes the components needed for the dialog
-        ingredientField = new JTextField();
+        ingredientComboBox = new JComboBox<>(groceriesList.toArray(Groceries[]::new));
         quantitySpinner = new JSpinner(new SpinnerNumberModel(1.0, 0.0, 10000.0, 0.5));
         unitComboBox = new JComboBox<>(Unit.values());
 
         // Adds them
         add(new JLabel("Ingredient:"));
-        add(ingredientField);
+        add(ingredientComboBox);
 
         add(new JLabel("Quantity:"));
         add(quantitySpinner);
@@ -80,8 +81,8 @@ public class NewIngredientDialog extends JPanel {
     }
 
     // Exposes the fields
-    public String getIngredient() {
-        return ingredientField.getText();
+    public Groceries getIngredient() {
+        return (Groceries) ingredientComboBox.getSelectedItem();
     }
 
     public double getQuantity() {

@@ -4,11 +4,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.util.ArrayList;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingConstants;
+import model.Groceries;
 import model.MealPlanTableModel;
 import model.MealsListModel;
 import model.RecipeListModel;
@@ -27,8 +29,10 @@ public class Stepper extends JTabbedPane {
     private final DaysSelectionPanel daysSelectionPanel;
 
     public Stepper() {
+        List<Groceries> groceriesList = new ArrayList<>();
+
         // Initialize the groceries panel
-        GroceriesPanel groceriesPanel = new GroceriesPanel();
+        GroceriesPanel groceriesPanel = new GroceriesPanel(groceriesList);
 
         // Initialize the recipe list model
         RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
@@ -40,7 +44,7 @@ public class Stepper extends JTabbedPane {
         MealPlanTableModel mealPlanTableModel = new MealPlanTableModel(new ArrayList<>());
 
         // Initialize the split pane
-        SplitPane splitPane = new SplitPane(this, recipeListModel);
+        SplitPane splitPane = new SplitPane(this, recipeListModel, groceriesList);
 
         // Initialize the meals panel
         MealsPanel mealsPanel = new MealsPanel(mealsListModel);

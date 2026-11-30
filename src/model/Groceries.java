@@ -55,4 +55,9 @@ public class Groceries {
     public void setUnit(Unit unit) {
         this.unit = unit;
     }
+
+    @Override
+    public String toString() {
+        return grocery;
+    }
 }

@@ -1,6 +1,8 @@
 package view;
 
+import java.util.List;
 import javax.swing.JSplitPane;
+import model.Groceries;
 import model.RecipeListModel;
 
 /**
@@ -13,14 +15,14 @@ import model.RecipeListModel;
  */
 public class SplitPane extends JSplitPane {
 
-    public SplitPane(Stepper stepper, RecipeListModel recipeListModel) {
+    public SplitPane(Stepper stepper, RecipeListModel recipeListModel, List<Groceries> groceriesList) {
         // Splits the JSplitPane horizontally
         super(JSplitPane.HORIZONTAL_SPLIT);
 
         // Initialize both panels
         RecipePanel recipePanel = new RecipePanel(stepper, recipeListModel);
 
-        IngredientsPanel ingredientsPanel = new IngredientsPanel(recipePanel.getRecipeList());
+        IngredientsPanel ingredientsPanel = new IngredientsPanel(recipePanel.getRecipeList(), groceriesList);
 
         // Set them
         setLeftComponent(recipePanel);

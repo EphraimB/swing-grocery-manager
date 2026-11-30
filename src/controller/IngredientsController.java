@@ -1,8 +1,10 @@
 package controller;
 
+import java.util.List;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import model.Groceries;
 import model.Ingredients;
 import model.IngredientsTableModel;
 import model.Recipe;
@@ -19,7 +21,8 @@ public class IngredientsController {
             IngredientsManagement ingredientsManagement,
             IngredientsTableModel ingredientsTableModel,
             IngredientsPanel ingredientsPanel,
-            JList<Recipe> recipeList
+            JList<Recipe> recipeList,
+            List<Groceries> groceriesList
     ) {
         recipeList.addListSelectionListener(e -> {
             if (recipeList.getSelectedIndex() >= 0) {
@@ -31,7 +34,7 @@ public class IngredientsController {
         });
 
         ingredientsManagement.getAddIngredientsButton().addActionListener(e -> {
-            addIngredient(ingredientsTableModel, ingredientsPanel, recipeList.getSelectedIndex());
+            addIngredient(ingredientsTableModel, ingredientsPanel, recipeList.getSelectedIndex(), groceriesList);
         });
 
         ingredientsManagement.getRemoveIngredientsButton().addActionListener(e -> {
@@ -51,8 +54,13 @@ public class IngredientsController {
         });
     }
 
-    public void addIngredient(IngredientsTableModel ingredientsTableModel, IngredientsPanel ingredientsPanel, int selectedRecipe) {
-        NewIngredientDialog newIngredientDialog = new NewIngredientDialog(ingredientsPanel);
+    public void addIngredient(
+            IngredientsTableModel ingredientsTableModel,
+            IngredientsPanel ingredientsPanel,
+            int selectedRecipe,
+            List<Groceries> groceriesList
+    ) {
+        NewIngredientDialog newIngredientDialog = new NewIngredientDialog(ingredientsPanel, groceriesList);
 
         int result = newIngredientDialog.showDialog(ingredientsPanel);
 

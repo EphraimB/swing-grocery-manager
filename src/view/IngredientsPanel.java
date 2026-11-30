@@ -11,6 +11,7 @@ import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import model.Groceries;
 import model.Ingredients;
 import model.IngredientsTableModel;
 import model.Recipe;
@@ -32,7 +33,7 @@ public class IngredientsPanel extends JPanel {
     private final JTable ingredientsTable;
     private final JPanel contentPanel;
 
-    public IngredientsPanel(JList<Recipe> recipeList) {
+    public IngredientsPanel(JList<Recipe> recipeList, List<Groceries> groceriesList) {
         // Set to a border layout
         setLayout(new BorderLayout());
 
@@ -86,7 +87,8 @@ public class IngredientsPanel extends JPanel {
                 ingredientsManagement,
                 ingredientsTableModel,
                 this,
-                recipeList
+                recipeList,
+                groceriesList
         );
 
         // Adds the placeholder and content to the content panel

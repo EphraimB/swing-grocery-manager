@@ -13,7 +13,7 @@ public class Ingredients {
     // Class fields
     private int id;
     private int recipeId;
-    private String ingredient;
+    private Groceries ingredient;
     private double quantity;
     private Unit unit;
 
@@ -26,7 +26,7 @@ public class Ingredients {
      * @param quantity The quantity
      * @param unit The unit
      */
-    public Ingredients(int id, int recipeId, String ingredient, double quantity, Unit unit) {
+    public Ingredients(int id, int recipeId, Groceries ingredient, double quantity, Unit unit) {
         this.id = id;
         this.recipeId = recipeId;
         this.ingredient = ingredient;
@@ -43,7 +43,7 @@ public class Ingredients {
         return recipeId;
     }
 
-    public String getIngredient() {
+    public Groceries getIngredient() {
         return ingredient;
     }
 
@@ -64,7 +64,7 @@ public class Ingredients {
         this.recipeId = recipeId;
     }
 
-    public void setIngredient(String ingredient) {
+    public void setIngredient(Groceries ingredient) {
         this.ingredient = ingredient;
     }
 

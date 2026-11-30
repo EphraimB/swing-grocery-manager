@@ -1,7 +1,6 @@
 package view;
 
 import java.awt.BorderLayout;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.DefaultCellEditor;
@@ -19,15 +18,12 @@ public class GroceriesPanel extends JPanel {
 
     private final JTable groceriesTable;
 
-    public GroceriesPanel() {
+    public GroceriesPanel(List<Groceries> groceries) {
         setLayout(new BorderLayout());
 
         // Add a panel for the +/- buttons
         GroceriesManagement groceriesManagement = new GroceriesManagement();
         add(groceriesManagement, BorderLayout.NORTH);
-
-        // Initialize the ingredients with an empty ArrayList
-        List<Groceries> groceries = new ArrayList<>();
 
         // Initialize the table model
         GroceriesTableModel ingredientsTableModel = new GroceriesTableModel(groceries);
@@ -45,7 +41,8 @@ public class GroceriesPanel extends JPanel {
         GroceriesController groceriesController = new GroceriesController(
                 groceriesManagement,
                 ingredientsTableModel,
-                this);
+                this
+        );
 
         add(new JScrollPane(groceriesTable), BorderLayout.CENTER);
     }

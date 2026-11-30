@@ -103,7 +103,7 @@ public class IngredientsTableModel extends AbstractTableModel {
             case 1 ->
                 ingredientsModel.getRecipeId();
             case 2 ->
-                ingredientsModel.getIngredient();
+                ingredientsModel.getIngredient().getGrocery();
             case 3 ->
                 ingredientsModel.getQuantity();
             case 4 ->
@@ -122,7 +122,7 @@ public class IngredientsTableModel extends AbstractTableModel {
             case 1 ->
                 ingredientsModel.setRecipeId((int) value);
             case 2 ->
-                ingredientsModel.setIngredient(value.toString());
+                ingredientsModel.setIngredient((Groceries) value);
             case 3 ->
                 ingredientsModel.setQuantity(Double.parseDouble(value.toString()));
             case 4 ->
