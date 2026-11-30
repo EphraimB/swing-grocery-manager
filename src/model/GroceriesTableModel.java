@@ -63,12 +63,10 @@ public class GroceriesTableModel extends AbstractTableModel {
         // Sets the values of the columns accordingly to the column value
         switch (col) {
             case 1 ->
-                grocery.setId((int) value);
-            case 2 ->
                 grocery.setGrocery(value.toString());
-            case 3 ->
+            case 2 ->
                 grocery.setCategory(value.toString());
-            case 4 ->
+            case 3 ->
                 grocery.setUnit((Unit) value);
         }
 
@@ -109,6 +107,9 @@ public class GroceriesTableModel extends AbstractTableModel {
 
         // Adds the ingredient to the allIngredients ArrayList
         groceries.add(grocery);
+
+        // Updates the JTable
+        fireTableDataChanged();
     }
 
     /**
@@ -116,8 +117,8 @@ public class GroceriesTableModel extends AbstractTableModel {
      *
      * @param id The id to remove the grocery
      */
-    public void removeIngredient(int id) {
-        // Removes the ingredient at the id at both the regular and filtered ArrayList
+    public void removeGrocery(int id) {
+        // Removes the grocery at the id
         groceries.removeIf(grocery -> grocery.getId() == id);
     }
 }
