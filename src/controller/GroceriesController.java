@@ -1,6 +1,7 @@
 package controller;
 
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 
 import model.Groceries;
 import model.GroceriesTableModel;
@@ -10,6 +11,9 @@ import view.NewGroceryDialog;
 
 public class GroceriesController {
 
+    private final String btnString1 = "Yes, sir!";
+    private final String btnString2 = "fuggedaboudit";
+
     public GroceriesController(
             GroceriesManagement groceriesManagement,
             GroceriesTableModel groceriesTableModel,
@@ -17,6 +21,10 @@ public class GroceriesController {
     ) {
         groceriesManagement.getAddGroceriesButton().addActionListener(e -> {
             addGrocery(groceriesTableModel, groceriesPanel);
+        });
+
+        groceriesManagement.getRemoveGroceriesButton().addActionListener(e -> {
+            removeGrocery(groceriesTableModel, groceriesPanel);
         });
 
         groceriesPanel.getGroceriesTable().getSelectionModel().addListSelectionListener(e -> {
@@ -46,6 +54,35 @@ public class GroceriesController {
                             newGroceryDialog.getUnit()
                     )
             );
+        }
+    }
+
+    public void removeGrocery(GroceriesTableModel groceriesTableModel, GroceriesPanel groceriesPanel) {
+        Object[] options = {btnString1, btnString2};
+
+        int confirmOption = JOptionPane.showOptionDialog(
+                groceriesPanel,
+                "Are you sure you want to remove this grocery?",
+                "Remove grocery",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (confirmOption == JOptionPane.YES_OPTION) {
+            JTable table = groceriesPanel.getGroceriesTable();
+            int selectedRow = table.getSelectedRow();
+
+            if (selectedRow >= 0) {
+
+                int modelRow = table.convertRowIndexToModel(selectedRow);
+
+                int id = (int) groceriesTableModel.getValueAt(modelRow, 0);
+
+                groceriesTableModel.removeGrocery(id);
+            }
         }
     }
 }

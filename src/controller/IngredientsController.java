@@ -85,7 +85,6 @@ public class IngredientsController {
         );
 
         if (confirmOption == JOptionPane.YES_OPTION) {
-
             JTable table = ingredientsPanel.getIngredientsTable();
 
             int selectedRow = table.getSelectedRow();
