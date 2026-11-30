@@ -27,6 +27,8 @@ public class Stepper extends JTabbedPane {
     private final DaysSelectionPanel daysSelectionPanel;
 
     public Stepper() {
+        GroceriesPanel groceriesPanel = new GroceriesPanel();
+
         // Initialize the recipe list model
         RecipeListModel recipeListModel = new RecipeListModel(new ArrayList<>());
 
@@ -57,7 +59,7 @@ public class Stepper extends JTabbedPane {
         // Apply my handwriting
         setFont(AppFonts.text(40f));
 
-        addTab("Groceries", new JPanel());
+        addTab("Groceries", groceriesPanel);
 
         // Adds a recipes tab with the master-detail split view displaying the recipes and its ingredients
         addTab("Recipes", splitPane);
