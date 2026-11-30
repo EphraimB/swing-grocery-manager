@@ -1,5 +1,6 @@
 package view;
 
+import javax.swing.JButton;
 import javax.swing.JPanel;
 
 public class GroceriesManagement extends JPanel {
@@ -15,5 +16,14 @@ public class GroceriesManagement extends JPanel {
         removeGroceriesButton = new IconButton("../img/remove.png");
         removeGroceriesButton.setEnabled(false);
         add(removeGroceriesButton);
+    }
+
+    // Expose the JButtons
+    public JButton getAddGroceriesButton() {
+        return addGroceriesButton;
+    }
+
+    public JButton getRemoveGroceriesButton() {
+        return removeGroceriesButton;
     }
 }

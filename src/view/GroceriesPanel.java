@@ -7,6 +7,7 @@ import java.util.List;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 
+import controller.GroceriesController;
 import model.Groceries;
 import model.GroceriesTableModel;
 
@@ -26,6 +27,11 @@ public class GroceriesPanel extends JPanel {
 
         // Initialize the table model
         GroceriesTableModel ingredientsTableModel = new GroceriesTableModel(groceries);
+
+        GroceriesController groceriesController = new GroceriesController(
+                groceriesManagement,
+                ingredientsTableModel,
+                this);
 
         // Create the JTable with the initialized table model
         groceriesTable = new JTable(ingredientsTableModel);

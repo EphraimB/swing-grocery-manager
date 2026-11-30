@@ -27,6 +27,7 @@ public class Stepper extends JTabbedPane {
     private final DaysSelectionPanel daysSelectionPanel;
 
     public Stepper() {
+        // Initialize the groceries panel
         GroceriesPanel groceriesPanel = new GroceriesPanel();
 
         // Initialize the recipe list model
