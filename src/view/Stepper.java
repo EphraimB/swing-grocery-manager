@@ -57,11 +57,13 @@ public class Stepper extends JTabbedPane {
         // Apply my handwriting
         setFont(AppFonts.text(40f));
 
+        addTab("Groceries", new JPanel());
+
         // Adds a recipes tab with the master-detail split view displaying the recipes and its ingredients
         addTab("Recipes", splitPane);
 
         // Apply the customized tab
-        setTabComponentAt(0, createRecipeTab(0, "Recipes"));
+        setTabComponentAt(1, createRecipeTab(0, "Recipes"));
 
         // Adds a meals tab with a list
         addTab("Meals", mealsPanel);
@@ -144,6 +146,6 @@ public class Stepper extends JTabbedPane {
 
     // Helper for updating the recipe badge count on the badge
     public void setRecipeBadge(int recipeCount) {
-        setTabComponentAt(0, createRecipeTab(recipeCount, "Recipes"));
+        setTabComponentAt(1, createRecipeTab(recipeCount, "Recipes"));
     }
 }
