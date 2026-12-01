@@ -4,7 +4,7 @@
 
 The application will be a grocery management and weekly meal-planning dashboard. Users will be able to create an unlimited number of meals for each day of a recurring Sunday–Saturday week. Each day will contain meals, each meal will contain recipes, and each recipe will contain its required ingredients. Grocery items and recipes can be reused across multiple meals without creating duplicate entries.
 
-Finally, the application will generate a consolidated shopping list that combines repeated grocery items and calculates their total required quantities. Users will be able to export this list into a text file with one click, making it convenient to use while shopping at the supermarket.
+Originally, I wanted the application to generate a consolidated shopping list that combines repeated grocery items and calculates their total required quantities and that users would be able to export this list into a text file with one click, making it convenient to use while shopping at the supermarket. Due to time constraints, I couldn't complete the shopping list part and had to stop at the Meal Plan.
 
 ## Data Types
 
@@ -84,7 +84,7 @@ These methods will control how grocery information appears in the JTable, includ
 
 ### Look and Feel (View)
 
-The application will use a JTabbedPane with tabs for recipes, meals, meal plan, and shopping list. The recipes tab will have a master-detail split view of a recipes JList on the left side and a ingredients JTable on the right side showing the ingredient, quantity, and unit. The meals tab will have a JList to add how ever many meals the user has (ex: Breakfast, morning snack, lunch, afternoon snack, supper). The meal plan tab will be 7 JLists for each day of the week with a JLabel displaying the day of the week above each JList. Each JList will have the foods for each day. The shopping list will have all the combined groceries shown by category with a JButton for exporting to a text file.
+The application will use a JTabbedPane with tabs for groceries, recipes, meals, meal plan, and shopping list. The recipes tab will have a master-detail split view of a recipes JList on the left side and a ingredients JTable on the right side showing the ingredient, quantity, and unit. The meals tab will have a JList to add how ever many meals the user has (ex: Breakfast, morning snack, lunch, afternoon snack, supper). The meal plan tab will be a JTable to display everything. The shopping list will have all the combined groceries shown by category with a JButton for exporting to a text file.
 
 ## Usage
 
